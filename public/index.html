@@ -1,31 +1,1117 @@
 <!doctype html>
-<html lang="pt-BR"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verdant Curitiba — Novidades e próximas festas</title>
-<meta name="description" content="Estamos preparando novidades. A programação da Verdant continua no Instagram. Confira as próximas festas.">
-<link rel="icon" href="/assets/verdant-favicon.png"><meta name="theme-color" content="#210019">
-<meta property="og:title" content="Verdant — Estamos preparando novidades"><meta property="og:image" content="https://verdantcwb.com/assets/verdant-novidades-desktop.png">
+<!--
+  Website built on the free template by 8B: https://8b.com/templates/
+  Source: https://github.com/8bsite/event-website-template
+  MIT License (code) https://8b.com/ · Event artwork and logos: Verdant Curitiba · Fonts: Google Fonts (OFL)
+  One HTML file, no build step. Notes for people and AI agents: README.md and AGENTS.md.
+-->
+<html lang="pt-BR">
+<head><base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>VERDANT Curitiba | Agenda, eventos e listas</title>
+<meta name="description" content="Confira a agenda de eventos da VERDANT Curitiba, veja os detalhes de cada noite e acesse informações, cardápio e listas.">
+<link rel="canonical" href="https://verdantcwb.com/">
+<meta name="generator" content="8B Templates">
+<meta name="theme-color" content="#06060f">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="VERDANT Curitiba">
+<meta property="og:url" content="https://verdantcwb.com/">
+<meta property="og:title" content="VERDANT Curitiba | Agenda, eventos e listas">
+<meta property="og:description" content="Eventos, programação, fotos, informações e listas da VERDANT Curitiba.">
+<meta property="og:image" content="assets/verdant/eventos-26-29nov/agenda-26-29nov.webp">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="Agenda de eventos da Verdant Curitiba de 26 a 29 de novembro de 2026">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/verdant/favicon-128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/verdant/eventos-26-29nov/agenda-26-29nov.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<script src="/assets/verdant/theme.js"></script>
+<style data-8b-part="tokens">
+@font-face { font-family: 'Verdant Titles'; src: url('/assets/verdant/verdant-titles-conthrax.otf') format('opentype'); font-style: normal; font-weight: 600; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #06060f;
+  --bg-2: #0c0b1d;
+  --panel: #0f0e22;
+  --line: rgba(255, 255, 255, .13);
+  --ink: #f6f3ff;
+  --muted: #bab5d6;
+  --blue: #5f8fe8;
+  --lilac: #b79cf2;
+  --pink: #f26cc0;
+  --yellow: #f8e23a;
+  --brand: #f26cc0;
+  --grad: linear-gradient(90deg, var(--blue), var(--lilac) 32%, var(--pink) 66%, var(--yellow));
+  --font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --radius: 14px;
+  --radius-sm: 12px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, .55);
+  --wrap: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --nav-h: 64px;
+  --glow: rgba(183, 156, 242, .16);
+  --accent-glow: rgba(242, 108, 192, .18);
+  --max-width: var(--wrap);
+  --page-padding: var(--gutter);
+  --section-gap: clamp(36px, 5vw, 64px);
+  --card-radius: var(--radius);
+  --card-border: var(--line);
+  --surface: var(--panel);
+  --surface-elevated: var(--bg-2);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: #9a95b8;
+  --font-xs: 11px;
+  --font-sm: 13px;
+  --font-base: 15px;
+  --font-lg: clamp(18px, 2vw, 24px);
+  --font-xl: clamp(26px, 4vw, 40px);
+  --font-display: 'Verdant Titles', var(--font);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f7fb;
+  --bg-2: #efedf4;
+  --panel: #ffffff;
+  --line: rgba(37, 27, 49, .14);
+  --ink: #201a2a;
+  --muted: #615b6d;
+  --blue: #466cb8;
+  --lilac: #7555a8;
+  --pink: #b14c8d;
+  --yellow: #8b7400;
+  --brand: #76549f;
+  --grad: linear-gradient(90deg, #466cb8, #7555a8 32%, #b14c8d 66%, #8b7400);
+  --shadow: 0 18px 50px rgba(34, 24, 44, .12);
+  --glow: rgba(117, 85, 168, .10);
+  --accent-glow: rgba(177, 76, 141, .13);
+  --text-muted: #6b6478;
+}
+.footer { margin-top: clamp(40px, 6vw, 72px); padding: 24px 0 18px; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, var(--glow)); }
+.footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+.footer__logo img { height: 40px; width: auto; }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.footer__legal a { padding: 6px 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+.footer__legal a:hover { color: var(--brand); }
+.footer__social { display: flex; gap: 10px; }
+.footer__social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); transition: border-color .2s, color .2s; }
+.footer__social a:hover { border-color: var(--brand); color: var(--brand); }
+.footer__social svg { width: 18px; height: 18px; }
+.footer__credit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11.5px; }
+.footer__credit a { color: var(--ink); border-bottom: 1px solid var(--brand); }
+.footer__addr { margin-top: 16px; font-style: normal; font-size: 13px; color: var(--muted); }
+.footer__addr a { color: var(--ink); border-bottom: 1px solid var(--brand); }
+.footer__addr + .footer__credit { margin-top: 12px; }
+@media (max-width: 640px) { .footer__row { flex-wrap: nowrap; gap: 10px; } .footer__logo img { height: 30px; } .footer__legal { flex-direction: column; flex-wrap: nowrap; gap: 0; align-items: center; } .footer__legal a { padding: 4px 0; font-size: 9px; letter-spacing: .1em; text-align: center; } .footer__social { gap: 6px; } .footer__social a { width: 34px; height: 34px; } .footer__social svg { width: 15px; height: 15px; } .footer__credit { flex-wrap: nowrap; font-size: 10px; gap: 8px; } }
+</style>
+<style data-8b-part="base">
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 8px); background: var(--bg); }
+body { margin: 0; min-height: 100vh; font-family: var(--font); font-size: 15px; line-height: 1.55; color: var(--ink); background: var(--bg); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); }
+ul { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--ink); color: var(--bg); border-radius: 999px; font-weight: 700; }
+.skip:focus { top: 10px; }
+.bg-glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(900px 500px at 12% -5%, var(--glow), transparent 70%),
+  radial-gradient(800px 520px at 95% 8%, var(--accent-glow), transparent 70%),
+  radial-gradient(900px 600px at 50% 105%, var(--glow), transparent 70%); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; }
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; padding: 0 20px; border: 2px solid transparent; border-radius: 999px; background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--grad) border-box; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; transition: transform .25s, box-shadow .25s; }
+.pill:hover { transform: translateY(-1px); box-shadow: 0 0 24px var(--accent-glow); }
+.pill svg { width: 16px; height: 16px; flex: none; }
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; padding: 6px 0; border-bottom: 2px solid var(--brand); }
+.link-arrow svg { width: 15px; height: 15px; }
+section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+</style>
+<style data-8b-part="section:navigation">
+#navigation { position: sticky; top: 0; z-index: 50; height: var(--nav-h); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); transition: transform .35s ease; }
+#navigation.is-hidden { transform: translateY(-100%); }
+#navigation:has(.menu:not([hidden])) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nav__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nav__logo { display: block; flex: none; }
+.nav__logo img { height: 40px; width: auto; }
+.nav__links { display: none; align-items: center; gap: clamp(18px, 2.6vw, 38px); }
+.nav__links a { position: relative; padding: 8px 0; font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.nav__links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.nav__links a:hover::after, .nav__links a.is-current::after { transform: scaleX(1); }
+.nav__links a.is-current { color: var(--brand); }
+.nav__actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.nav__menu { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.nav__cta { display: inline-flex; align-items: center; min-height: 34px; padding: 0 10px; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--grad) border-box; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.nav__theme { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--brand); }
+.nav__theme svg { width: 18px; height: 18px; }
+.nav__theme .icon-moon { display: none; }
+:root[data-theme="light"] .nav__theme .icon-sun { display: none; }
+:root[data-theme="light"] .nav__theme .icon-moon { display: block; }
+@media (min-width: 981px) { .nav__cta { display: none; } .nav__actions { margin-left: 0; justify-self: end; } }
+.nav__menu svg { width: 22px; height: 22px; }
+.menu { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; padding: 14px var(--gutter) 32px; background: linear-gradient(180deg, var(--bg-2), var(--bg)); overflow-y: auto; }
+.menu[hidden] { display: none; }
+.menu__top { display: flex; align-items: center; justify-content: space-between; height: 48px; }
+.menu__top img { height: 42px; width: auto; }
+.menu__close { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 22px; line-height: 1; }
+.menu__links { display: grid; margin-top: 18px; }
+.legal-m { opacity: .8; }
+@media (min-width: 981px) { .legal-m { display: none !important; } }
+@media (max-width: 980px) { .footer__legal { display: none; } }
+.menu__links a { padding: 16px 2px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+@media (min-width: 981px) {
+  :root { --nav-h: 64px; }
+  .nav__logo img { height: 44px; }
+  .nav__links { display: flex; }
+  .nav__in { display: grid; grid-template-columns: 1fr auto 1fr; }
+   .nav__menu { display: none; }
+}
+</style>
+<style data-8b-part="section:eventos">
+.block { padding: var(--section-gap) 0 0; }
+.block__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.block__head p { margin-top: 6px; color: var(--muted); font-size: 14px; max-width: 52ch; }
+.ev { --c: var(--lilac); position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--panel) 76%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden; transition: transform .3s, border-color .3s, box-shadow .3s; }
+.ev:hover, .ev:focus-within { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 14px 40px -12px var(--c); }
+.ev__art { position: relative; display: block; aspect-ratio: 9 / 16; background: #000; overflow: hidden; }
+.ev__art img, .ev__art video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.ev__art video { position: absolute; inset: 0; }
+.ev__art.is-rotating img { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease, transform .6s; }
+.ev__art.is-rotating img.on { opacity: 1; }
+.ev__date { z-index: 2; }
+.ev:hover .ev__art img { transform: scale(1.03); }
+.ev__date { position: absolute; left: 8px; top: 8px; display: grid; place-items: center; min-width: 40px; padding: 5px 6px 4px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(6px); text-align: center; line-height: 1.05; }
+.ev__date small { font-size: 8.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ev__date strong { font-size: 16px; font-weight: 700; }
+.ev__tag { position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 82%, transparent); border: 1px solid var(--c); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.ev__body { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 12px 12px; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 74%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.ev__body h3 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.ev__body p { margin-top: 2px; font-size: 11px; color: var(--muted); }
+.ev__go { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1.5px solid var(--c); border-radius: 50%; background: transparent; color: var(--ink); }
+.ev__go svg { width: 14px; height: 14px; }
+@media (max-width: 640px) {
+  .pill { min-height: 44px; }
+}
+</style>
+<style data-8b-part="section:listas">
+.listas { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--panel) 92%, transparent); }
+.listas__icon { width: 30px; height: 30px; opacity: .85; }
+.listas h2 { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.listas p { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.listas .pill { transition: border-color .25s, color .25s; align-self: center; justify-self: end; margin: 0; white-space: nowrap; min-height: 32px; padding: 0 14px; border: 1px solid var(--line); background: transparent; box-shadow: none; font-size: 10.5px; color: var(--muted); }
+.listas .pill:hover { border-color: var(--brand); color: var(--ink); box-shadow: none; transform: none; }
+@media (max-width: 640px) { .listas { grid-template-columns: auto 1fr; } .listas .pill { grid-column: 1 / -1; justify-self: start; min-height: 40px; } }
+</style>
+<style data-8b-part="section:galeria">
+#galeria, #eventos, #destaques { overflow-x: clip; }
+.gx { --gx-w: clamp(150px, 15vw, 210px); --gx-gap: 14px; position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); overflow-x: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.gx.is-drag { cursor: grabbing; }
+.gx:focus-visible { outline: 2px solid var(--lilac); outline-offset: 4px; }
+.gx__track { display: flex; gap: var(--gx-gap); width: max-content; will-change: transform; }
+.gl { display: block; flex: 0 0 var(--gx-w); width: var(--gx-w); aspect-ratio: 9 / 16; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: #000; transition: border-color .3s; }
+.gl:hover, .gl:focus-visible { border-color: var(--brand); }
+.gl img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.ex { --gx-w: clamp(220px, calc((min(100vw, var(--wrap)) - 2 * var(--gutter) - 48px) / 4), 290px); --gx-gap: 16px; padding-block: 14px; }
+.ex .ev { flex: 0 0 var(--gx-w); width: var(--gx-w); }
+.ex .ev { background: color-mix(in srgb, var(--panel) 50%, transparent); }
+.ex .ev__art { aspect-ratio: 4 / 5; }
+.ex .ev__body { flex-direction: column; align-items: flex-start; gap: 4px; padding: 7px 8px; background: color-mix(in srgb, var(--panel) 56%, transparent); }
+.ex .ev__body h3 { font-size: 10px; letter-spacing: .04em; }
+.ex .ev__body h3, .ex .ev__body p, .ex .ev__more { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex .ev__body p { font-size: 9px; line-height: 1.25; }
+.ex .ev__more { font-size: 8px; letter-spacing: .08em; }
+.ex .ev__date { left: 6px; top: 6px; min-width: 34px; padding: 4px; border-radius: 9px; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+.ex .ev__date small { font-size: 7px; letter-spacing: .1em; }
+.ex .ev__date strong { font-size: 13px; }
+.ex .ev__art img, .ex .ev__art video { -webkit-user-drag: none; }
+@media (max-width: 640px) { .gx { --gx-w: min(64vw, 260px); --gx-gap: 12px; } .ex { --gx-w: clamp(112px, 34vw, 132px); --gx-gap: 10px; } }
+.highlights { width: min(100%, var(--wrap)); margin-inline: auto; padding: 4px var(--gutter) 14px; }
+.highlight { position: relative; display: block; width: min(100%, 820px); aspect-ratio: 16 / 9; margin-inline: auto; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--panel) 76%, transparent); color: var(--ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: border-color .3s, box-shadow .3s, transform .3s; }
+.highlight__poster, .highlight video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.highlight__poster { opacity: 0; transform: scale(1); transition: opacity .75s cubic-bezier(.22, 1, .36, 1), transform 1s cubic-bezier(.22, 1, .36, 1); }
+.highlight video { opacity: 1; transition: opacity .75s cubic-bezier(.22, 1, .36, 1), transform 1s cubic-bezier(.22, 1, .36, 1), filter .75s ease; }
+.highlight.is-changing .highlight__poster { opacity: 1; transform: scale(1.035); }
+.highlight.is-changing video { opacity: 0; transform: scale(1.035); filter: blur(2px) brightness(.78); }
+.highlight:hover { border-color: var(--brand); box-shadow: 0 12px 30px var(--accent-glow); transform: translateY(-2px); }
+</style>
+<style data-8b-part="section:contato">
+</style>
+<style data-8b-part="viewer">
+.viewer { width: min(1040px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--bg-2); color: var(--ink); box-shadow: 0 30px 90px rgba(0, 0, 0, .7); overflow: hidden; }
+.viewer::backdrop { background: rgba(3, 3, 10, .82); backdrop-filter: blur(6px); }
+.viewer__in { display: grid; max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+.viewer__stage { position: relative; display: grid; place-items: center; background: #000; min-height: 0; }
+.viewer__stage img, .viewer__stage video { width: auto; max-width: 100%; max-height: min(78dvh, 820px); object-fit: contain; }
+.viewer__side { display: none; flex-direction: column; gap: 14px; padding: 22px 20px 20px; }
+.viewer--event .viewer__side { display: flex; }
+.viewer__side h2 { font-size: 20px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.viewer__side p { color: var(--muted); font-size: 14px; }
+.viewer__when { color: var(--ink) !important; font-weight: 600; }
+.viewer__thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.viewer__thumbs button { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 3 / 4; }
+.viewer__thumbs button[aria-current="true"] { border-color: var(--brand); }
+.viewer__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.viewer__close { position: absolute; right: 10px; top: 10px; z-index: 2; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in srgb, var(--bg) 82%, transparent); font-size: 20px; line-height: 1; }
+.viewer__cap { padding: 10px 16px; font-size: 13px; color: var(--muted); background: var(--bg-2); }
+.viewer--event .viewer__cap { display: none; }
+@media (min-width: 861px) {
+  .viewer--event .viewer__in { grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); }
+  .viewer--event .viewer__side { overflow-y: auto; max-height: calc(100dvh - 24px); }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
+<style>.viewer__stage [hidden] { display: none !important; }</style>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:#130010;color:white;font:16px/1.5 system-ui,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid white;outline-offset:4px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.site-nav{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;padding:12px max(24px,calc((100vw - 1120px)/2));border-bottom:1px solid #79305f;background:#160010f5}.nav-actions{display:flex;gap:8px;flex-wrap:wrap}.nav-actions a,.secondary{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:10px 18px;border:1px solid #c8439d;border-radius:30px;text-decoration:none;font-size:14px;font-weight:600}.nav-actions a:hover,.secondary:hover{background:#ff009b22}
-.hero{position:relative;width:100%;max-width:1440px;margin:auto}.hero picture{display:block}.art{display:block;width:100%;height:auto;aspect-ratio:1672/941}.instagram-hit{position:absolute;left:39.9%;top:66.8%;width:20.3%;height:6%;min-height:44px;border-radius:60px}.instagram-hit:hover{background:#fff1;box-shadow:0 0 35px #ff009b88}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:18px 24px}.hero-actions .secondary{min-width:180px}.cta{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:44px;padding:12px 24px;border-radius:40px;background:linear-gradient(110deg,#f000a0,#c90081);text-decoration:none;font-weight:600}
-.events{max-width:1120px;margin:auto;padding:32px 24px 48px}.events h2{margin:0;font-size:28px}.intro{color:#d9b8d0;margin:6px 0 24px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.event{display:block;overflow:hidden;border:1px solid #79305f;border-radius:16px;background:#ffffff06}.event-art{display:block;width:100%;height:auto;background:#200018}.event-body{padding:18px 20px}.event-body h3{font-size:22px;margin:4px 0 12px}.event-body small{display:block;color:#f3b5dd}.event-actions{display:flex;gap:10px;flex-wrap:wrap}.event-actions a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid #c8439d;border-radius:24px;font-size:14px;text-decoration:none}.event-actions a:hover{background:#f000a025}.more{display:flex;gap:24px;flex-wrap:wrap;margin-top:26px;font-size:14px}
-@media(max-width:640px){.site-nav{padding:10px 16px}.nav-actions a{padding:8px 14px;font-size:13px}.hero{max-width:480px}.art{aspect-ratio:940/1672}.instagram-hit{left:20.8%;top:75.2%;width:58.4%;height:6%}.hero-actions{flex-direction:column;align-items:stretch;max-width:480px;margin:auto;padding:12px 24px 20px}.grid{grid-template-columns:1fr;gap:18px}.events{padding-top:20px}.event-body{padding:16px}.event-body h3{font-size:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><script defer src="/assets/meta-pixel.js?v=4208900759401820"></script></head>
-<body><nav class="site-nav" aria-label="Navegação principal"><div class="nav-actions"><a href="#eventos">Eventos</a><a href="https://verdantcwb.com/listas">Listas</a></div></nav><main>
-<section class="hero" aria-label="Novidades da Verdant">
-<picture><source media="(max-width:640px)" srcset="/assets/verdant-novidades-mobile.png"><img class="art" src="/assets/verdant-novidades-desktop.png" width="1672" height="941" fetchpriority="high" alt="Verdant. Estamos preparando novidades. Nosso site está passando por melhorias para você curtir uma experiência ainda melhor. Voltamos em breve! A programação continua no Instagram."></picture>
-<h1 class="sr-only">Verdant — Estamos preparando novidades</h1>
-<a class="instagram-hit" href="https://www.instagram.com/p/DfH4babEhp8/" target="_blank" rel="noopener noreferrer" aria-label="Ver próximas festas no Instagram (abre em nova aba)"><span class="sr-only">Ver próximas festas</span></a>
+.vinfo { display: grid; gap: 18px; }
+.vinfo[hidden] { display: none; }
+.vsec { display: grid; gap: 8px; }
+.vsec h3 { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--ink); }
+.vsec h3::before { content: ''; width: 18px; height: 3px; border-radius: 3px; background: var(--grad); flex: none; }
+.vchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.vchip { padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.vlist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.vlist li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--panel) 88%, transparent); font-size: 13px; color: var(--ink); }
+.vlist li strong { font-weight: 600; text-align: right; }
+.vlist a { color: var(--muted); font-size: 12px; transition: color .2s; }
+.vlist a:hover { color: var(--pink); }
+.vinfo p { font-size: 13.5px; line-height: 1.6; }
+.vinfo .vnote { padding: 8px 12px; border-left: 3px solid var(--brand); background: var(--accent-glow); border-radius: 0 10px 10px 0; color: var(--ink); }
+</style>
+<style>
+.ev__body { flex-direction: column; align-items: stretch; gap: 10px; flex: 1; }
+.ev__body > div { flex: 1; }
+.ev { display: flex; flex-direction: column; }
+.ev__art { flex: none; }
+.ev__more { align-self: flex-start; display: inline-block; padding: 4px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--muted); transition: color .2s, border-color .2s; }
+.ev__more:hover, .ev__more:focus-visible { background: none; color: var(--ink); border-color: var(--c); }
+.ev__sound { position: absolute; right: 8px; top: 8px; z-index: 3; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(6, 6, 15, .72); backdrop-filter: blur(6px); color: var(--ink); cursor: pointer; transition: border-color .2s; }
+.ev__sound:hover, .ev__sound:focus-visible { border-color: var(--c); }
+.ev__sound svg { width: 16px; height: 16px; }
+.ev__sound .on, .ev__sound[aria-pressed="true"] .off { display: none; }
+.ev__sound[aria-pressed="true"] .on { display: inline; }
+.viewer__more { align-self: flex-start; margin-top: 6px; min-height: 34px; padding: 0 14px; border: 1px solid var(--line); background: transparent; box-shadow: none; font-size: 10.5px; color: var(--muted); }
+.viewer__more:hover { border-color: var(--pink); color: var(--ink); box-shadow: none; transform: none; }
+.viewer__media { display: grid; min-width: 0; align-content: start; background: #000; }
+.viewer .viewer__thumbs { display: flex; grid-template-columns: none; gap: 8px; overflow-x: auto; padding: 10px 12px; background: var(--bg-2); }
+.viewer .viewer__thumbs { display: none; }
+.viewer__stage { touch-action: pan-y; user-select: none; }
+.viewer__stage img { -webkit-user-drag: none; }
+.viewer .viewer__thumbs button { flex: none; width: 44px; aspect-ratio: 9 / 16; border-radius: 8px; }
+.viewer--event .viewer__stage img, .viewer--event .viewer__stage video { max-height: min(52dvh, 560px); background: #05050c; }
+.viewer--event .viewer__stage { background: radial-gradient(120% 90% at 50% 40%, var(--bg-2), #05050c); }
+.viewer--event .viewer__side { gap: 12px; padding: 22px 18px 28px; }
+.viewer--event .viewer__side h2 { font-size: clamp(18px, 5vw, 22px); }
+@media (min-width: 861px) {
+  .viewer--event { width: min(1280px, calc(100vw - 40px)); }
+  .viewer--event .viewer__in { height: min(calc(100dvh - 40px), 860px); max-height: none; overflow: hidden; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 400px) minmax(0, 1fr); }
+  .viewer--event .viewer__side { overflow: hidden; padding: 22px 26px 18px; gap: 8px; }
+  .viewer--event .viewer__side p { font-size: 13px; line-height: 1.45; }
+  .viewer--event .vinfo { display: block; column-count: 2; column-gap: 22px; gap: 0; margin-top: 8px; }
+  .viewer--event .vsec { break-inside: avoid; margin-bottom: 12px; gap: 5px; }
+  .viewer--event .vlist { gap: 4px; }
+  .viewer--event .vlist li { padding: 5px 10px; font-size: 12px; }
+  .viewer--event .vlist a { font-size: 11px; }
+  .viewer--event .vinfo p { font-size: 12px; line-height: 1.45; }
+  .viewer--event .vsec h3 { font-size: 10px; }
+}
+@media (min-width: 861px) and (max-height: 760px) { .viewer--event .vlist li { padding: 3px 9px; } .viewer--event .viewer__side { padding-block: 14px 10px; } }
+@media (max-width: 860px) { .viewer--event .viewer__side { gap: 10px; } .viewer__in { scrollbar-width: none; } .viewer__in::-webkit-scrollbar { display: none; } }
+  .viewer--event .viewer__media { height: 100%; align-content: stretch; grid-template-rows: minmax(0, 1fr); }
+  .viewer--event .viewer__stage { height: 100%; }
+  .viewer--event .viewer__stage img, .viewer--event .viewer__stage video { height: 100%; width: 100%; max-height: none; object-fit: contain; }
+  .viewer--event .viewer__side { max-height: none; height: 100%; scrollbar-width: thin; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#eventos">Ir para os eventos</a>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header id="navigation" data-8b-section="navigation">
+  <div class="wrap nav__in">
+    <a class="nav__logo" href="#inicio" aria-label="VERDANT Curitiba — início"><img src="assets/verdant/logo-verdant-480.png" width="480" height="262" alt="VERDANT"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#inicio" data-nav="inicio">Início</a>
+      <a href="#destaques" data-nav="destaques">Destaques</a>
+      <a href="#eventos" data-nav="eventos">Eventos</a>
+      <a href="halloween/" data-page="halloween">Halloween</a>
+      <a href="listas.html">Listas</a>
+      <a href="cardapio.html">Cardápio</a>
+      <a href="informacoes.html">Informações</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__cta" href="listas.html">Listas de desconto</a>
+      <button class="nav__theme" id="themeToggle" data-theme-toggle type="button" aria-label="Ativar modo claro" aria-pressed="false" title="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
+      </button>
+    </div>
+    <button class="nav__menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="menu__top">
+      <img src="assets/verdant/logo-verdant-480.png" width="480" height="262" alt="VERDANT">
+      <button class="menu__close" type="button" aria-label="Fechar menu">✕</button>
+    </div>
+    <nav class="menu__links" aria-label="Menu móvel">
+      <a href="#inicio">Início</a>
+      <a href="#destaques">Destaques</a>
+      <a href="#eventos">Eventos</a>
+      <a href="halloween/">Halloween</a>
+      <a href="listas.html">Listas</a>
+      <a href="cardapio.html">Cardápio</a>
+      <a href="informacoes.html">Informações</a>
+      <a href="contato.html">Contato</a>
+      <a class="legal-m" href="privacidade.html">Política de privacidade</a>
+      <a class="legal-m" href="termos-de-uso.html">Termos de uso</a>
+      <a class="legal-m" href="exclusao-de-dados.html">Exclusão de dados</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<h1 class="sr-only">Agenda de eventos da Verdant Curitiba</h1>
+<section id="destaques" class="block" data-8b-section="destaques" aria-labelledby="destaques-t">
+  <div class="wrap">
+    <div class="block__head">
+      <div>
+        <h2 id="destaques-t" class="eyebrow">Destaques da semana</h2>
+      </div>
+    </div>
+  </div>
+  <div class="highlights" id="destaquesStrip" role="region" aria-label="Destaque rotativo da semana">
+    <a class="highlight" href="#eventos" data-event-title="Start Me Up" aria-label="Ver detalhes do evento Start Me Up">
+      <img class="highlight__poster" src="assets/verdant/eventos-26-29nov/start-me-up-26nov.webp" alt="" aria-hidden="true">
+      <video poster="assets/verdant/eventos-26-29nov/start-me-up-26nov.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    </a>
+  </div>
 </section>
-<div class="hero-actions" aria-label="Acompanhe e participe"><a class="cta" href="https://www.instagram.com/p/DfH4babEhp8/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="secondary" href="https://verdantcwb.com/listas">Entrar na lista</a></div>
-<section class="events" id="eventos" aria-labelledby="events-title"><h2 id="events-title">Próximas festas</h2><p class="intro">Confira as informações nas publicações oficiais.</p><div class="grid">
-<article class="event"><img class="event-art" src="/assets/evento-frenetika-3010.png" width="1640" height="856" loading="lazy" alt="Arte da festa Frenétika de 30 de outubro"><div class="event-body"><small>30/10 · Sexta-feira</small><h3>FRENÉTIKA</h3><div class="event-actions"><a href="https://www.facebook.com/events/921904190856074" target="_blank" rel="noopener noreferrer">Ver evento ↗</a></div></div></article>
-<article class="event"><img class="event-art" src="/assets/evento-halloween-3110.png" width="1640" height="856" loading="lazy" alt="Arte da festa Halloween Circus de 31 de outubro"><div class="event-body"><small>31/10 · Sábado</small><h3>HALLOWEEN CIRCUS</h3><div class="event-actions"><a href="https://www.facebook.com/events/1715928479477761" target="_blank" rel="noopener noreferrer">Ver evento ↗</a><a href="https://www.instagram.com/p/DfAkfUkiS-e/" target="_blank" rel="noopener noreferrer">Concurso de fantasia ↗</a></div></div></article>
-<article class="event"><img class="event-art" src="/assets/evento-los-muertos-0111.jpg" width="1536" height="1024" loading="lazy" alt="Arte da festa Los Muertos de 1º de novembro"><div class="event-body"><small>01/11 · Domingo · 22h</small><h3>LOS MUERTOS</h3><div class="event-actions"><a href="https://www.facebook.com/share/1EgogA7ezC/" target="_blank" rel="noopener noreferrer">Ver evento ↗</a></div></div></article>
-<article class="event"><img class="event-art" src="/assets/evento-only-xxx-0711.png" width="1640" height="856" loading="lazy" alt="Arte da festa Only XXX de 7 de novembro"><div class="event-body"><small>07/11 · Sábado</small><h3>ONLY XXX</h3><div class="event-actions"><a href="https://www.facebook.com/share/1Me4aMBXjd/" target="_blank" rel="noopener noreferrer">Ver evento ↗</a></div></div></article>
-</div><nav class="more" aria-label="Informações da Verdant"><a href="/programacao/">Programação completa</a><a href="/listas">Listas</a><a href="/contato.html">Contato</a><a href="/privacidade.html">Privacidade</a></nav></section>
-</main></body></html>
+<section id="eventos" class="block" data-8b-section="eventos" aria-labelledby="eventos-t">
+  <div class="wrap">
+    <div class="block__head">
+      <div>
+        <h2 id="eventos-t" class="eyebrow">Agenda da semana</h2>
+        <p>26 a 29 de novembro · Anittaço em 4 de dezembro · eventos para maiores de 18 anos.</p>
+      </div>
+      <a class="link-arrow" href="#galeria">Ver galeria
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="gx ex" id="eventosStrip" data-8b-motion="rise" role="region" aria-roledescription="carrossel" aria-label="Agenda da semana" tabindex="0">
+    <div class="gx__track">
+      <article class="ev" style="--c:#e4ff00" data-title="Start Me Up" data-when="🟢 QUINTA • 26.11.2026 • 22H–06H" data-info="Início de semana energizado é com a gente na Start Me Up! Liguem os motores e bora dançar!&#10;&#10;⏰ 22h às 06h&#10;&#10;🎟️ ENTRADA&#10;🍸 Open Bar a noite toda&#10;Até 00h • R$ 40&#10;Após 00h • R$ 50&#10;&#10;🎂 ANIVERSARIANTES&#10;Aniversariantes do dia (26/11) entram VIP.&#10;&#10;🎧 PISTA LAND • POP/FUNK&#10;@djandregazza&#10;@tejs_gui&#10;@dubiongdj&#10;@pratesdj&#10;&#10;Deslize para conhecer o line-up e chame sua turma para começar a semana de festas com a gente!&#10;&#10;📍 VERDANT CURITIBA&#10;Rua Dr. Claudino dos Santos, 126 — São Francisco, Curitiba/PR&#10;&#10;🔞 Entrada somente para maiores de 18 anos.&#10;Após 00h, valores sujeitos a alterações conforme lotação da casa." data-gallery="assets/verdant/eventos-26-29nov/stories/start-me-up/andre-gazza.webp|assets/verdant/eventos-26-29nov/stories/start-me-up/tejs-gui.webp|assets/verdant/eventos-26-29nov/stories/start-me-up/dubiong.webp|assets/verdant/eventos-26-29nov/stories/start-me-up/jessiika-prates.webp">
+        <a class="ev__art" href="assets/verdant/eventos-26-29nov/start-me-up-26nov.webp" aria-label="Ver detalhes: Start Me Up, quinta-feira 26 de novembro, 22h">
+          <img src="assets/verdant/eventos-26-29nov/start-me-up-26nov.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Start Me Up, quinta-feira 26 de novembro, 22h, na Verdant Curitiba">
+          <span class="ev__date" aria-hidden="true"><small>Qui</small><strong>26</strong><small>Nov</small></span>
+        </a>
+        <div class="ev__body"><div><h3>Start Me Up</h3><p>Open Bar · Land · Pop/Funk</p></div></div>
+      </article>
+      <article class="ev" style="--c:#ff8a1f" data-title="Frenétika" data-when="🟠 SEXTA • 27.11.2026 • 22H–06H" data-info="A FRENÉTIKA dessa sexta está superespecial e vocês estão mais que convidados para fazer parte dessa vibe!&#10;&#10;Duas pistas, diferentes experiências e muita música para movimentar sua sexta-feira.&#10;&#10;⏰ 22h às 06h&#10;&#10;🎟️ ENTRADA&#10;🆓 Lista FREE: entrada até 00h&#10;⏳ Inscrições até 21h&#10;R$ 30 sem consumação&#10;R$ 60 com consumação&#10;&#10;🎂 ANIVERSARIANTES&#10;Aniversariantes do dia (27/11) entram VIP.&#10;&#10;🍹 PROMOÇÕES&#10;Double Vodka • 22h às 02h&#10;Double Caipirinha Nizya • 22h às 01h&#10;Double Smirnoff Ice Limão • 00h às 02h&#10;Menu Lover • A noite toda&#10;&#10;🎧 PISTA LAND • POP/FUNK&#10;@dhann.dj&#10;@djfredoofc&#10;@diegosanfierro&#10;@djmattlovi&#10;&#10;🎧 PISTA SKY • TRIBAL&#10;@wanderbueno_&#10;@ramohn_&#10;@vinii.beat&#10;@john.wilberr&#10;&#10;Deslize para conhecer o line-up e chame sua turma!&#10;&#10;🆓 Garanta sua inscrição na lista FREE pelo link da bio e chegue até 00h.&#10;&#10;📍 VERDANT CURITIBA&#10;Rua Dr. Claudino dos Santos, 126 — São Francisco, Curitiba/PR&#10;&#10;🔞 Entrada somente para maiores de 18 anos.&#10;Após 00h, valores sujeitos a alterações conforme lotação da casa." data-gallery="assets/verdant/eventos-26-29nov/stories/frenetika/dhann.webp|assets/verdant/eventos-26-29nov/stories/frenetika/fredo.webp|assets/verdant/eventos-26-29nov/stories/frenetika/diego-san-fierro.webp|assets/verdant/eventos-26-29nov/stories/frenetika/matt-lovi.webp|assets/verdant/eventos-26-29nov/stories/frenetika/wander-bueno.webp|assets/verdant/eventos-26-29nov/stories/frenetika/ramohn.webp|assets/verdant/eventos-26-29nov/stories/frenetika/vinii-beat.webp|assets/verdant/eventos-26-29nov/stories/frenetika/john-wilber.webp" data-fb="https://verdantcwb.com/free">
+        <a class="ev__art" href="assets/verdant/eventos-26-29nov/frenetika-27nov.webp" aria-label="Ver detalhes: Frenétika, sexta-feira 27 de novembro, 22h">
+          <img src="assets/verdant/eventos-26-29nov/frenetika-27nov.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Frenétika, sexta-feira 27 de novembro, duas pistas, na Verdant Curitiba">
+          <video data-src="assets/verdant/eventos-26-29nov/frenetika-27nov-card-loop.mp4" poster="assets/verdant/eventos-26-29nov/frenetika-27nov.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="ev__date" aria-hidden="true"><small>Sex</small><strong>27</strong><small>Nov</small></span>
+        </a>
+        <div class="ev__body"><div><h3>Frenétika</h3><p>Lista FREE até 00h · Duas pistas</p></div><a class="ev__more" href="https://verdantcwb.com/free" target="_blank" rel="noopener">Lista FREE ↗</a></div>
+      </article>
+      <article class="ev" style="--c:#ff4056" data-title="Brabas" data-when="🔴 SÁBADO • 28.11.2026 • 22H–07H" data-info="No sábado, elas estão no comando!&#10;&#10;Vamos enaltecer as Brabas que marcaram nossa história e movimentaram toda a cena musical. Uma noite para passear pelo Pop, Funk, Brasilidades, Tribal House e muito mais, relembrando os sucessos daquelas que levantaram a pista e ajudaram a construir tudo o que somos hoje!&#10;&#10;⏰ 22h às 07h&#10;&#10;🎟️ ENTRADA&#10;🆓 Lista FREE: entrada até 23h&#10;⏳ Inscrições até 21h&#10;R$ 40 sem consumação&#10;R$ 80 com consumação&#10;&#10;🍹 PROMOÇÕES&#10;Menu Lover • Até 00h&#10;Double Vodka • 22h às 02h&#10;Double Caipirinha Nizya • 22h às 00h&#10;Double Smirnoff Ice Limão • 22h às 02h&#10;&#10;🎧 PISTA LAND • POP/FUNK&#10;@harolltrinnyty&#10;@dudaamehl&#10;@dj_sevla&#10;@yasmincarraroh&#10;&#10;🎧 PISTA SKY • TRIBAL&#10;@djfranrocha&#10;@bella_beedj&#10;@graferreiradj&#10;@djjullybeats&#10;@djpambevilaqua&#10;&#10;Deslize para conhecer o line-up e descubra quem vai comandar cada pista!&#10;&#10;🆓 Inscreva-se na lista FREE pelo link da bio. Para entrar gratuitamente, chegue até 23h.&#10;&#10;📍 VERDANT CURITIBA&#10;Rua Dr. Claudino dos Santos, 126 — São Francisco, Curitiba/PR&#10;&#10;🔞 Entrada somente para maiores de 18 anos.&#10;Após 00h, valores sujeitos a alterações conforme lotação da casa." data-gallery="assets/verdant/eventos-26-29nov/brabas-28nov.webp" data-video="assets/verdant/eventos-26-29nov/brabas-save-date.mp4" data-fb="https://verdantcwb.com/free">
+        <a class="ev__art" href="assets/verdant/eventos-26-29nov/brabas-28nov.webp" aria-label="Ver detalhes: Brabas, sábado 28 de novembro, 22h">
+          <img src="assets/verdant/eventos-26-29nov/brabas-28nov.webp" width="1200" height="1499" loading="lazy" decoding="async" alt="Brabas, sábado 28 de novembro, duas pistas, na Verdant Curitiba">
+          <video data-src="assets/verdant/eventos-26-29nov/brabas-save-date.mp4" poster="assets/verdant/eventos-26-29nov/brabas-28nov.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="ev__date" aria-hidden="true"><small>Sáb</small><strong>28</strong><small>Nov</small></span>
+        </a>
+        <div class="ev__body"><div><h3>Brabas</h3><p>Lista FREE até 23h · Duas pistas</p></div><a class="ev__more" href="https://verdantcwb.com/free" target="_blank" rel="noopener">Lista FREE ↗</a></div>
+      </article>
+      <article class="ev" style="--c:#35c5e8" data-title="Ressaka" data-when="🔵 DOMINGO • 29.11.2026 • 19H–03H" data-info="Uma noite de música, cores e encontros para finalizar o fim de semana com a energia lá em cima!&#10;&#10;Domingo começa mais cedo na Verdant, com duas horas de Open Bar e muita música para fechar a semana!&#10;&#10;⏰ 19h às 03h&#10;&#10;🎟️ ENTRADA&#10;Das 19h às 21h • R$ 40 com Open Bar&#10;Após 21h • R$ 30 sem consumação&#10;Após 21h • R$ 60 com consumação&#10;&#10;🍹 PROMOÇÕES&#10;Open Bar • 19h às 21h&#10;Double Smirnoff Ice Lata • 00h às 02h&#10;Menu Lover • A noite toda&#10;&#10;🎧 PISTA SKY • POP/FUNK/BRASILIDADES&#10;@wagnermauricio&#10;@laritssabeat&#10;@vagneralbergoni&#10;@dineinunes&#10;&#10;Deslize para conhecer o line-up e chame sua turma!&#10;&#10;🍸 Chegue a partir das 19h e aproveite as duas horas de Open Bar!&#10;&#10;📍 VERDANT CURITIBA&#10;Rua Dr. Claudino dos Santos, 126 — São Francisco, Curitiba/PR&#10;&#10;🔞 Entrada somente para maiores de 18 anos.&#10;Valores sujeitos a alterações conforme lotação da casa." data-gallery="assets/verdant/eventos-26-29nov/stories/ressaka/wagner-mauricio.webp|assets/verdant/eventos-26-29nov/stories/ressaka/laritssa-beat.webp|assets/verdant/eventos-26-29nov/stories/ressaka/vag-albergoni.webp|assets/verdant/eventos-26-29nov/stories/ressaka/dinei-nunes.webp">
+        <a class="ev__art" href="assets/verdant/eventos-26-29nov/ressaka-29nov.webp" aria-label="Ver detalhes: Ressaka, domingo 29 de novembro, 19h">
+          <img src="assets/verdant/eventos-26-29nov/ressaka-29nov.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Ressaka, domingo 29 de novembro, 19h, na Verdant Curitiba">
+          <span class="ev__date" aria-hidden="true"><small>Dom</small><strong>29</strong><small>Nov</small></span>
+        </a>
+        <div class="ev__body"><div><h3>Ressaka</h3><p>Open Bar 19h–21h · Sky · Pop/Funk</p></div></div>
+      </article>
+      <article class="ev" style="--c:#d653da" data-title="Anittaço" data-when="🟣 SEXTA • 04.12.2026 • 22H" data-info="ANITTAÇO • SAVE THE DATE&#10;&#10;Sexta-feira, 4 de dezembro de 2026, às 22h.&#10;&#10;Mais informações em breve.&#10;&#10;📍 VERDANT CURITIBA&#10;Rua Dr. Claudino dos Santos, 126 — São Francisco, Curitiba/PR&#10;&#10;🔞 Entrada somente para maiores de 18 anos." data-gallery="assets/verdant/eventos-26-29nov/anittaco-04dez-poster.webp" data-video="assets/verdant/eventos-26-29nov/anittaco-flash.mp4">
+        <a class="ev__art" href="assets/verdant/eventos-26-29nov/anittaco-04dez-poster.webp" aria-label="Ver detalhes: Anittaço, sexta-feira 4 de dezembro, 22h">
+          <img src="assets/verdant/eventos-26-29nov/anittaco-04dez-poster.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Anittaço, sexta-feira 4 de dezembro, 22h; mais informações em breve">
+          <video data-src="assets/verdant/eventos-26-29nov/anittaco-flash.mp4" poster="assets/verdant/eventos-26-29nov/anittaco-04dez-poster.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="ev__date" aria-hidden="true"><small>Sex</small><strong>04</strong><small>Dez</small></span>
+        </a>
+        <div class="ev__body"><div><h3>Anittaço</h3><p>04/12 · 22h · Informações em breve</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="listas" class="block" data-8b-section="listas" aria-labelledby="listas-t">
+  <div class="wrap">
+    <div class="listas" data-8b-motion="rise">
+      <img class="listas__icon" src="assets/verdant/favicon-128.png" width="128" height="128" alt="" loading="lazy">
+      <div>
+        <h2 id="listas-t">Listas de desconto</h2>
+        <p>Escolha o evento na agenda e confira a lista de desconto da noite.</p>
+      </div>
+      <a class="pill" href="listas.html">Ver listas
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="block" data-8b-section="galeria" aria-labelledby="galeria-t">
+  <div class="wrap">
+    <div class="block__head">
+      <div>
+        <h2 id="galeria-t" class="eyebrow">Fotos do Halloween Circus</h2>
+        <p>Alguns registros da noite. Abra uma foto ou acesse a galeria completa.</p>
+      </div>
+      <a class="link-arrow" href="halloween/#galeria">Ver todas as fotos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="gx" id="galeriaStrip" role="region" aria-roledescription="carrossel" aria-label="Fotos do Halloween Circus" tabindex="0">
+    <div class="gx__track">
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/01.webp" data-viewer data-title="Halloween Circus · Foto 01"><img src="assets/verdant/halloween-circus/galeria/01.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 1"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/02.webp" data-viewer data-title="Halloween Circus · Foto 02"><img src="assets/verdant/halloween-circus/galeria/02.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 2"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/03.webp" data-viewer data-title="Halloween Circus · Foto 03"><img src="assets/verdant/halloween-circus/galeria/03.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 3"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/04.webp" data-viewer data-title="Halloween Circus · Foto 04"><img src="assets/verdant/halloween-circus/galeria/04.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 4"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/05.webp" data-viewer data-title="Halloween Circus · Foto 05"><img src="assets/verdant/halloween-circus/galeria/05.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 5"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/06.webp" data-viewer data-title="Halloween Circus · Foto 06"><img src="assets/verdant/halloween-circus/galeria/06.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 6"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/07.webp" data-viewer data-title="Halloween Circus · Foto 07"><img src="assets/verdant/halloween-circus/galeria/07.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 7"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/08.webp" data-viewer data-title="Halloween Circus · Foto 08"><img src="assets/verdant/halloween-circus/galeria/08.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 8"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/09.webp" data-viewer data-title="Halloween Circus · Foto 09"><img src="assets/verdant/halloween-circus/galeria/09.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 9"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/10.webp" data-viewer data-title="Halloween Circus · Foto 10"><img src="assets/verdant/halloween-circus/galeria/10.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 10"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/11.webp" data-viewer data-title="Halloween Circus · Foto 11"><img src="assets/verdant/halloween-circus/galeria/11.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 11"></a>
+      <a class="gl" href="assets/verdant/halloween-circus/galeria/12.webp" data-viewer data-title="Halloween Circus · Foto 12"><img src="assets/verdant/halloween-circus/galeria/12.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Registro do Halloween Circus · foto 12"></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="rodape" class="footer" data-8b-section="contato">
+  <div class="wrap">
+    <div class="footer__row">
+      <a class="footer__logo" href="#inicio" aria-label="VERDANT Curitiba"><img src="assets/verdant/logo-verdant-480.png" width="480" height="262" alt="VERDANT Curitiba" loading="lazy"></a>
+      <nav class="footer__legal" aria-label="Informações legais">
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos-de-uso.html">Termos de uso</a>
+        <a href="exclusao-de-dados.html">Exclusão de dados</a>
+      </nav>
+      <div class="footer__social">
+        <a href="https://www.instagram.com/verdantcwb" target="_blank" rel="noopener" aria-label="Instagram da Verdant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+        <a href="https://www.facebook.com/verdantcuritiba" target="_blank" rel="noopener" aria-label="Facebook da Verdant"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer__credit">
+      <span>© 2026 NBF</span>
+      <span>desenvolvido por <a href="https://www.instagram.com/scope.deal/" target="_blank" rel="noopener">@scope.deal</a></span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Detalhes">
+  <div class="viewer__in" data-lenis-prevent>
+    <div class="viewer__media">
+    <div class="viewer__stage">
+      <button class="viewer__close" type="button" aria-label="Fechar">✕</button>
+      <img id="viewerImg" alt="">
+      <video id="viewerVideo" controls playsinline preload="none" hidden></video>
+    </div>
+    <div class="viewer__thumbs" id="viewerThumbs"></div>
+    </div>
+    <p class="viewer__cap" id="viewerCap"></p>
+    <div class="viewer__side">
+      <h2 id="viewerTitle"></h2>
+      <p class="viewer__when" id="viewerWhen"></p>
+      <div class="vinfo" id="viewerInfo"></div>
+<a class="pill viewer__more" id="viewerMore" href="#" target="_blank" rel="noopener" hidden>Lista FREE ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<script data-8b-part="motion-queue">
+(() => {
+  'use strict';
+  const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+  const parsed = document.readyState === 'loading' ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true })) : Promise.resolve();
+  const ready = () => Promise.all([fonts, parsed]).then(() => firsts);
+  const nextTask = () => window.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve));
+  const refresh = () => {
+    if (typeof window.refreshScroll === 'function') return window.refreshScroll();
+    window.ScrollTrigger?.sort(); window.ScrollTrigger?.refresh();
+  };
+  const run = (setup, name) => {
+    for (const trigger of window.ScrollTrigger?.getAll() || []) if (!trigger.end && window.ScrollTrigger.getAll().includes(trigger)) trigger.refresh(0, 1);
+    const context = window.gsap.context(() => {});
+    const log = new MutationObserver(() => {});
+    log.observe(document.documentElement, { attributes: true, attributeOldValue: true, subtree: true });
+    let failure = null, records;
+    try { context.add(() => { try { setup(); } catch (error) { failure = error; } }); }
+    finally { records = log.takeRecords(); log.disconnect(); }
+    if (!failure) return true;
+    try { context.revert(); } catch (error) { console.error(name, 'revert failed', error); }
+    for (const { target, attributeName, oldValue } of records.reverse()) {
+      const now = target.getAttribute(attributeName);
+      if (oldValue == null) { if (now != null) target.removeAttribute(attributeName); }
+      else if (now !== oldValue) target.setAttribute(attributeName, oldValue);
+    }
+    console.error(name, failure);
+    return false;
+  };
+  let firsts = Promise.resolve(), tail = null, pending = 0, lazy = null, building = 0, firstCount = 0;
+  window.motionReady = ready();
+  parsed.then(() => { if (firstCount && !tail) firsts.then(refresh); });
+  window.queueMotion = (setup, { first = false, near, id } = {}) => {
+    if (!window.gsap || typeof setup !== 'function') return;
+    const name = id || document.currentScript?.getAttribute('data-8b-part') || 'motion';
+    if (near instanceof Element && window.IntersectionObserver) {
+      const watch = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        watch.disconnect();
+        building++;
+        lazy = (lazy || ready()).then(nextTask).then(() => run(setup, name)).finally(() => { if (!--building) refresh(); });
+      }, { rootMargin: '100% 0px' });
+      watch.observe(near);
+      return;
+    }
+    if (first) { firstCount++; firsts = firsts.then(() => fonts).then(() => { if (!run(setup, name)) refresh(); }); }
+    else {
+      pending++;
+      tail = (tail || ready()).then(nextTask).then(() => run(setup, name))
+        .finally(() => { if (!--pending) refresh(); });
+    }
+    window.motionReady = Promise.all([firsts, tail]);
+  };
+})();
+</script>
+<script data-8b-part="page-init">
+window.addEventListener('DOMContentLoaded', () => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  window.navHeight = () => {
+    const nav = document.querySelector('[data-8b-section="navigation"]');
+    return nav ? nav.getBoundingClientRect().height : 0;
+  };
+  window.refreshScroll = () => {
+    if (window.lenis) window.lenis.options.anchors = { offset: -navHeight() };
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+  };
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    if (!window.Lenis) return;
+    const lenis = window.lenis = new Lenis({ lerp: .11, anchors: { offset: -navHeight() } });
+    const tick = time => lenis.raf(time * 1000);
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    return () => { gsap.ticker.remove(tick); gsap.ticker.lagSmoothing(500, 33); lenis.destroy(); window.lenis = null; };
+  });
+  window.dispatchEvent(new Event('verdant:motion'));
+});
+</script>
+<script data-8b-part="motion">
+window.addEventListener('verdant:motion', () => {
+  const effects = {
+    rise(element, vars = {}) {
+      const items = element.children.length ? [...element.children] : [element];
+      return gsap.timeline(vars).from(items, { y: 30, opacity: 0, duration: .8, ease: 'power3.out', stagger: .09 }, 0);
+    }
+  };
+  document.querySelectorAll('[data-8b-section]').forEach(section => {
+    const elements = [...section.querySelectorAll('[data-8b-motion~="rise"]')];
+    if (!elements.length) return;
+    const id = `effect:rise:${section.id}`;
+    queueMotion(() => gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      elements.forEach((element, index) => {
+        const animation = effects.rise(element, { paused: true });
+        ScrollTrigger.create({ id: `${id}:${index}`, trigger: element, start: 'top 90%', once: true, animation, toggleActions: 'play none none none' });
+      });
+    }), { first: section.getBoundingClientRect().top < innerHeight, id });
+  });
+});
+</script>
+<script data-8b-part="section-script:navigation">
+(() => {
+  const nav = document.getElementById('navigation');
+  const menu = nav.querySelector('.menu');
+  const openButton = nav.querySelector('.nav__menu');
+  const closeButton = menu.querySelector('.menu__close');
+  let lastY = scrollY, run = 0, hidden = false;
+  addEventListener('scroll', () => {
+    const y = scrollY, delta = y - lastY;
+    lastY = y;
+    if (!delta) return;
+    if (Math.sign(delta) !== Math.sign(run)) run = 0;
+    run += delta;
+    let next = hidden;
+    if (y < 80) next = false;
+    else if (run > 30) next = true;
+    else if (run < -60) next = false;
+    if (next !== hidden) { hidden = next; nav.classList.toggle('is-hidden', hidden); }
+  }, { passive: true });
+  nav.addEventListener('focusin', () => { hidden = false; nav.classList.remove('is-hidden'); });
+  const setOpen = open => {
+    menu.hidden = !open;
+    openButton.setAttribute('aria-expanded', String(open));
+    if (open) { hidden = false; nav.classList.remove('is-hidden'); window.lenis?.stop(); closeButton.focus(); }
+    else { window.lenis?.start(); openButton.focus(); }
+  };
+  openButton.addEventListener('click', () => setOpen(true));
+  closeButton.addEventListener('click', () => setOpen(false));
+  menu.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.hidden = true; openButton.setAttribute('aria-expanded', 'false'); window.lenis?.start(); }));
+  const links = [...nav.querySelectorAll('.nav__links a')];
+  const map = new Map(links.map(link => [link.dataset.nav, link]));
+  const targets = ['inicio', 'destaques', 'eventos', 'galeria'].map(id => document.getElementById(id)).filter(Boolean);
+  const mark = () => {
+    const line = innerHeight * .4;
+    let current = targets[0];
+    for (const section of targets) if (section.getBoundingClientRect().top <= line) current = section;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1];
+    links.forEach(link => link.classList.toggle('is-current', link === map.get(current.id)));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+})();
+</script>
+<script data-8b-part="section-script:strip">
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const strip = (view, opts = {}) => {
+    if (!view) return;
+    const track = view.querySelector('.gx__track');
+    const originals = [...track.children];
+    const SPEED = opts.speed || 26;
+    let clones = [], setW = 0, pos = 0, pending = 0, speed = 0, hold = 0, running = false, onscreen = true, last = 0;
+    let drag = null, moved = false, hover = false;
+    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+    const measure = () => {
+      if (clones.length) setW = clones[0].offsetLeft - originals[0].offsetLeft;
+      else { const l = originals[originals.length - 1]; setW = l.offsetLeft + l.offsetWidth + gap() - originals[0].offsetLeft; }
+    };
+    const build = () => {
+      clones.forEach(el => el.remove());
+      clones = [];
+      measure();
+      if (!setW) return;
+      const copies = Math.ceil(Math.max(innerWidth, screen.width, 1280) / setW);
+      for (let n = 0; n < copies; n++) originals.forEach(item => {
+        const copy = item.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('a, button').forEach(el => { el.tabIndex = -1; });
+        if (copy.matches('a, button')) copy.tabIndex = -1;
+        if (opts.delegate) {
+          copy.removeAttribute('data-viewer');
+          copy.addEventListener('click', event => { event.preventDefault(); item.click(); });
+        }
+        track.append(copy);
+        clones.push(copy);
+      });
+      measure(); draw();
+    };
+    const draw = () => {
+      if (setW) pos = ((pos % setW) + setW) % setW;
+      track.style.transform = 'translate3d(' + (-pos).toFixed(2) + 'px,0,0)';
+    };
+    const pauseOnHover = opts.pauseOnHover !== false;
+    const target = () => (still.matches || drag || (pauseOnHover && hover) || document.hidden || !onscreen || performance.now() < hold ? 0 : SPEED);
+    const frame = now => {
+      const dt = Math.min(.05, (now - last) / 1000 || 0);
+      last = now;
+      speed += (target() - speed) * Math.min(1, dt * 4);
+      const glide = pending * Math.min(1, dt * 9);
+      pending -= glide;
+      if (!drag) pos += speed * dt + glide;
+      draw();
+      if (Math.abs(speed) > .05 || Math.abs(pending) > .3 || target() || drag) requestAnimationFrame(frame); else running = false;
+    };
+    const wake = () => { if (!running && setW) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+    const pause = ms => {
+      hold = performance.now() + ms;
+      window.setTimeout(wake, ms + 20);
+    };
+
+    view.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      drag = { x: event.clientX, y: event.clientY, id: event.pointerId, p: pos, v: 0, t: event.timeStamp, lx: event.clientX };
+      moved = false; pending = 0;
+    });
+    view.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(event.clientY - drag.y)) {
+        moved = true; view.classList.add('is-drag');
+        try { view.setPointerCapture(event.pointerId); } catch (e) {}
+      }
+      if (!moved) return;
+      const dtm = Math.max(1, event.timeStamp - drag.t);
+      drag.v = .8 * drag.v + .2 * ((drag.lx - event.clientX) / dtm);
+      drag.lx = event.clientX; drag.t = event.timeStamp;
+      pos = drag.p - dx; draw(); wake();
+    });
+    const release = event => {
+      if (!drag || (event && event.pointerId !== drag.id)) return;
+      if (moved) { pending = drag.v * 260; pause(2200); }
+      drag = null; view.classList.remove('is-drag'); wake();
+    };
+    view.addEventListener('pointerup', release);
+    view.addEventListener('pointercancel', release);
+    view.addEventListener('click', event => { if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; } }, true);
+    view.addEventListener('dragstart', event => event.preventDefault());
+    view.addEventListener('mouseenter', event => { if (pauseOnHover && event.buttons === 0 && matchMedia('(hover: hover)').matches) { hover = true; wake(); } });
+    view.addEventListener('mouseleave', () => { if (pauseOnHover) { hover = false; pause(600); wake(); } });
+    view.addEventListener('keydown', event => {
+      if (event.target !== view) return;
+      const step = originals[0].offsetWidth + gap();
+      if (event.key === 'ArrowRight') pending += step;
+      else if (event.key === 'ArrowLeft') pending -= step;
+      else return;
+      event.preventDefault(); pause(3500); wake();
+    });
+    view.addEventListener('focusin', event => {
+      pause(3500);
+      let item = event.target;
+      while (item && item.parentElement !== track) item = item.parentElement;
+      if (!item) return;
+      const r = item.getBoundingClientRect(), v = view.getBoundingClientRect();
+      if (r.left < v.left + 8) pending += r.left - v.left - 24;
+      else if (r.right > v.right - 8) pending += r.right - v.right + 24;
+      wake();
+    });
+    new IntersectionObserver(entries => { onscreen = entries[0].isIntersecting; if (onscreen) wake(); }).observe(view);
+    document.addEventListener('visibilitychange', wake);
+    still.addEventListener?.('change', wake);
+    let width = view.clientWidth;
+    new ResizeObserver(() => {
+      if (view.clientWidth === width) return;
+      width = view.clientWidth;
+      if (opts.delegate) build(); else { measure(); draw(); }
+      wake();
+    }).observe(view);
+    build(); wake();
+  };
+  strip(document.getElementById('eventosStrip'), { speed: 22, pauseOnHover: false });
+  window.addEventListener('DOMContentLoaded', () => {});
+  window.verdantStrip = strip;
+})();
+</script>
+<script data-8b-part="section-script:viewer">
+(() => {
+  const viewer = document.getElementById('viewer');
+  const img = document.getElementById('viewerImg');
+  const video = document.getElementById('viewerVideo');
+  const cap = document.getElementById('viewerCap');
+  const title = document.getElementById('viewerTitle');
+  const when = document.getElementById('viewerWhen');
+  const info = document.getElementById('viewerInfo');
+  const more = document.getElementById('viewerMore');
+  const thumbs = document.getElementById('viewerThumbs');
+  let opener = null, timer = 0, auto = false, nav = null;
+  const stage = viewer.querySelector('.viewer__stage');
+  let sx = null;
+  img.draggable = false;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+  stage.addEventListener('pointerup', e => {
+    if (sx !== null && nav && Math.abs(e.clientX - sx) > 40) nav(e.clientX < sx ? 1 : -1);
+    sx = null;
+  });
+  stage.addEventListener('pointercancel', () => { sx = null; });
+  viewer.addEventListener('keydown', e => {
+    if (nav && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); nav(e.key === 'ArrowRight' ? 1 : -1); }
+  });
+  const showImage = (src, alt) => { video.pause(); video.hidden = true; img.hidden = false; img.src = src; img.alt = alt; };
+  const showVideo = (src, poster, label) => {
+    img.hidden = true; video.hidden = false;
+    video.poster = poster || '';
+    if (video.getAttribute('src') !== src) video.src = src;
+    video.setAttribute('aria-label', label);
+    video.muted = false;
+    const played = video.play();
+    if (played) played.catch(() => { video.muted = true; video.play().catch(() => {}); });
+  };
+  const shuffle = items => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+  };
+  const EMOJI = /[\p{Extended_Pictographic}\uFE0F\u200D]/gu;
+  const clean = t => t.replace(EMOJI, '').replace(/[ \t]+/g, ' ').trim();
+  const isCaps = t => /\p{Lu}/u.test(t) && !/\p{Ll}/u.test(t) && !t.includes('@');
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const renderInfo = (box, raw) => {
+    box.replaceChildren();
+    if (!raw) return;
+    const blocks = raw.split(/\n\s*\n/).map(b => b.split('\n').map(clean).filter(Boolean)).filter(b => b.length);
+    let sec = null, first = true;
+    const section = title => { sec = el('section', 'vsec'); sec.append(el('h3', '', title)); box.append(sec); return sec; };
+    blocks.forEach(lines => {
+      const head = lines[0];
+      const isHead = isCaps(head) && (lines.length > 1 || /INFORMA|VALORES/.test(head)) && !(first && lines.every(isCaps));
+      if (first && lines.every(isCaps)) {
+        const chips = el('div', 'vchips');
+        lines.forEach(l => l.split(' • ').forEach(c => chips.append(el('span', 'vchip', c))));
+        box.append(chips); return;
+      }
+      first = false;
+      if (!isHead && isCaps(head) && lines.length === 1) {
+        const chips = el('div', 'vchips');
+        head.split(' • ').forEach(c => chips.append(el('span', 'vchip', c)));
+        (sec || box).append(chips); return;
+      }
+      let body = lines;
+      if (isHead) { section(head); body = lines.slice(1); }
+      const target = sec || box;
+      const title = sec ? sec.firstChild.textContent : '';
+      const list = el('ul', 'vlist');
+      body.forEach(l => {
+        const handle = l.match(/^(?:(.*?)\s*•\s*)?@([\w.]+)$/);
+        if (handle) {
+          const li = el('li'); if (handle[1]) li.append(el('span', '', handle[1]));
+          const a = el('a', '', '@' + handle[2]);
+          a.href = 'https://www.instagram.com/' + handle[2] + '/'; a.target = '_blank'; a.rel = 'noopener';
+          li.append(a); list.append(li);
+        } else if (/^(PISTA|ATRA)/.test(title) && l.includes(' • ')) {
+          l.split(' • ').forEach(n => list.append(el('li', '', n)));
+        } else if (/^(PISTA|ATRA)/.test(title) && isCaps(l)) {
+          list.append(el('li', '', l));
+        } else if (/^(VALORES|INFORMA)/.test(title) && l.includes(' • ')) {
+          const [k, ...v] = l.split(' • ');
+          const li = el('li'); li.append(el('span', '', k), el('strong', '', v.join(' • '))); list.append(li);
+        } else if (/^(INFORMA)/.test(title) && !/\.$/.test(l)) {
+          list.append(el('li', '', l));
+        } else {
+          if (list.childNodes.length) { target.append(list.cloneNode(true)); list.replaceChildren(); }
+          target.append(el('p', /18 anos/.test(l) ? 'vnote' : '', l));
+        }
+      });
+      if (list.childNodes.length) target.append(list);
+    });
+  };
+  const open = (trigger, config) => {
+    opener = trigger;
+    viewer.classList.toggle('viewer--event', !!config.event);
+    thumbs.replaceChildren();
+    cap.textContent = config.title;
+    title.textContent = config.title;
+    when.textContent = (config.when || '').replace(EMOJI, '').replace(/\s+/g, ' ').trim();
+    renderInfo(info, config.info);
+    more.hidden = !config.fb; if (config.fb) more.href = config.fb;
+    info.hidden = !info.childNodes.length;
+    const items = [];
+    if (config.video) items.push({ video: config.video, poster: config.main });
+    [config.main, ...(config.gallery || [])].forEach(src => { if (src && !items.some(item => item.src === src)) items.push({ src }); });
+    if (config.event) shuffle(items);
+    clearTimeout(timer); video.onended = null; auto = !!config.event;
+    document.dispatchEvent(new Event('verdant-mute'));
+    let at = 0;
+    const show = (item, i) => item.video ? showVideo(item.video, item.poster, config.title) : showImage(item.src, i === 0 && !config.event ? (config.alt || config.title) : `${config.title}: arte ${i + 1}`);
+    const mark = i => thumbs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    const schedule = () => {
+      clearTimeout(timer);
+      if (!auto || items.length < 2) return;
+      if (items[at].video) video.onended = () => { if (auto) go((at + 1) % items.length); };
+      else { video.onended = null; timer = setTimeout(() => go((at + 1) % items.length), 4000); }
+    };
+    const go = i => { at = i; show(items[i], i); mark(i); schedule(); };
+    show(items[0], 0);
+    nav = items.length > 1 ? d => go((at + d + items.length) % items.length) : null;
+    if (nav) schedule();
+    window.lenis?.stop();
+    viewer.showModal();
+  };
+  document.querySelectorAll('.ev').forEach(card => {
+    const link = card.querySelector('.ev__art');
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      open(link, {
+        event: true,
+        title: card.dataset.title,
+        when: card.dataset.when,
+        info: card.dataset.info,
+        main: link.querySelector('img').getAttribute('src'),
+        gallery: (card.dataset.gallery || '').split('|').filter(Boolean),
+        fb: card.dataset.fb
+      });
+    });
+  });
+  document.querySelectorAll('.highlight').forEach(highlight => {
+    highlight.addEventListener('click', event => {
+      const title = highlight.dataset.eventTitle;
+      if (!title) return;
+      const card = [...document.querySelectorAll('.ev')].find(item => item.dataset.title === title);
+      const trigger = card?.querySelector('.ev__art');
+      if (!trigger) {
+        console.error(`Destaque sem evento correspondente: ${title}`);
+        return;
+      }
+      event.preventDefault();
+      trigger.click();
+    });
+  });
+  document.querySelectorAll('[data-viewer]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      open(link, { title: link.dataset.title, main: link.getAttribute('href'), alt: link.querySelector('img').alt });
+    });
+  });
+  viewer.querySelector('.viewer__close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => {
+    clearTimeout(timer); auto = false; video.onended = null;
+    video.pause(); video.removeAttribute('src'); video.load();
+    window.lenis?.start();
+    opener?.focus({ preventScroll: true });
+  });
+})();
+</script>
+<script data-8b-part="section-script:galeria">
+verdantStrip(document.getElementById('galeriaStrip'), { delegate: true });
+</script>
+<script data-8b-part="section-script:cards">
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new Map();
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => seen.get(entry.target)?.(entry.isIntersecting)), { threshold: .25 }) : null;
+  document.querySelectorAll('.ev').forEach((card, n) => {
+    const art = card.querySelector('.ev__art');
+    const first = art.querySelector('img');
+    const list = (card.dataset.slides || '').split('|').filter(Boolean);
+    if (list.length && !still) {
+      art.classList.add('is-rotating');
+      first.classList.add('on');
+      const slides = [first];
+      list.forEach(src => {
+        const slide = new Image();
+        slide.src = src; slide.alt = ''; slide.width = 1080; slide.height = 1920;
+        slide.loading = 'lazy'; slide.decoding = 'async'; slide.setAttribute('aria-hidden', 'true');
+        art.insertBefore(slide, art.querySelector('.ev__date'));
+        slides.push(slide);
+      });
+      let at = 0, visible = true, timer = 0;
+      const step = () => {
+        if (!visible || document.hidden) return;
+        slides[at].classList.remove('on');
+        at = (at + 1) % slides.length;
+        slides[at].classList.add('on');
+      };
+      const start = () => { if (!timer) timer = setInterval(step, 3400); };
+      setTimeout(start, n * 450);
+      io?.observe(card);
+      seen.set(card, on => { visible = on; });
+    }
+    const clip = art.querySelector('video[data-src]');
+    if (clip && !still) {
+      let loaded = false;
+      const play = on => {
+        if (on) {
+          if (!loaded) { clip.src = clip.dataset.src; loaded = true; }
+          clip.play().catch(() => {});
+        } else clip.pause();
+      };
+      if (io) { io.observe(clip); seen.set(clip, play); } else play(true);
+      const sound = document.createElement('button');
+      sound.type = 'button'; sound.className = 'ev__sound';
+      sound.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="off" d="m16 9 5 6m0-6-5 6"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+      const label = on => { sound.setAttribute('aria-pressed', String(on)); sound.setAttribute('aria-label', (on ? 'Desativar' : 'Ativar') + ' o som do vídeo de ' + card.dataset.title); };
+      label(false);
+      sound.addEventListener('click', event => {
+        event.stopPropagation();
+        const turnOn = clip.muted;
+        document.dispatchEvent(new Event('verdant-mute'));
+        if (turnOn) { clip.muted = false; label(true); clip.play().catch(() => { clip.muted = true; label(false); }); }
+      });
+      document.addEventListener('verdant-mute', () => { clip.muted = true; label(false); });
+      card.append(sound);
+    } else if (clip) clip.remove();
+  });
+  const highlightStrip = document.getElementById('destaquesStrip');
+  const highlightLink = highlightStrip?.querySelector('.highlight');
+  const highlightVideo = highlightLink?.querySelector('video');
+  const highlightPoster = highlightLink?.querySelector('.highlight__poster');
+  if (highlightStrip && highlightLink && highlightVideo && highlightPoster && !still && !navigator.connection?.saveData && 'IntersectionObserver' in window) {
+    highlightVideo.defaultPlaybackRate = 1.5;
+    highlightVideo.addEventListener('loadedmetadata', () => { highlightVideo.playbackRate = 1.5; });
+    const slides = [
+      { src: 'assets/verdant/eventos-26-29nov/destaques/start-me-up-26nov-loop.mp4', poster: 'assets/verdant/eventos-26-29nov/start-me-up-26nov.webp', title: 'Start Me Up', label: 'Ver detalhes do evento Start Me Up' },
+      { src: 'assets/verdant/eventos-26-29nov/destaques/frenetika-27nov-loop.mp4', poster: 'assets/verdant/eventos-26-29nov/frenetika-27nov.webp', title: 'Frenétika', label: 'Ver detalhes do evento Frenétika' },
+      { src: 'assets/verdant/eventos-26-29nov/destaques/brabas-28nov-loop.mp4', poster: 'assets/verdant/eventos-26-29nov/brabas-28nov.webp', title: 'Brabas', label: 'Ver detalhes do evento Brabas' },
+      { src: 'assets/verdant/eventos-26-29nov/destaques/ressaka-29nov-loop.mp4', poster: 'assets/verdant/eventos-26-29nov/ressaka-29nov.webp', title: 'Ressaka', label: 'Ver detalhes do evento Ressaka' },
+      { src: 'assets/verdant/eventos-26-29nov/destaques/halloween-circus-fotos-cta.mp4', poster: 'assets/verdant/halloween-circus/halloween-circus-identidade.webp', href: 'halloween/#galeria', label: 'Ver as fotos do Halloween Circus' }
+    ];
+    let active = false, current = 0, changeTimer = 0;
+    const stop = () => {
+      clearTimeout(changeTimer);
+      highlightVideo.pause();
+      highlightVideo.removeAttribute('src');
+      highlightVideo.load();
+      highlightLink.classList.remove('is-changing');
+    };
+    const show = () => {
+      const slide = slides[current];
+      clearTimeout(changeTimer);
+      highlightLink.classList.add('is-changing');
+      changeTimer = window.setTimeout(() => {
+        highlightLink.href = slide.href || '#eventos';
+        highlightLink.setAttribute('aria-label', slide.label);
+        if (slide.title) highlightLink.dataset.eventTitle = slide.title;
+        else highlightLink.removeAttribute('data-event-title');
+        highlightVideo.pause();
+        highlightVideo.poster = slide.poster;
+        highlightVideo.onloadeddata = () => {
+          highlightPoster.src = slide.poster;
+          requestAnimationFrame(() => highlightLink.classList.remove('is-changing'));
+        };
+        highlightVideo.onerror = () => highlightLink.classList.remove('is-changing');
+        highlightVideo.src = slide.src;
+        highlightVideo.load();
+        highlightVideo.playbackRate = 1.5;
+        highlightVideo.play().catch(() => {});
+      }, 380);
+    };
+    const start = () => {
+      if (!active || document.hidden) return;
+      show();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      const nextActive = entry.isIntersecting;
+      if (active === nextActive) return;
+      active = nextActive;
+      if (active && !document.hidden) start();
+      else stop();
+    }, { threshold: .35 });
+    observer.observe(highlightStrip);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else if (active) start();
+    });
+    window.setInterval(() => {
+      current = (current + 1) % slides.length;
+      if (active && !document.hidden) show();
+    }, 8000);
+  }
+})();
+</script>
+</body>
+</html>

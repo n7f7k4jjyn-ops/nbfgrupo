@@ -29,6 +29,7 @@
 <link rel="preload" as="image" href="assets/verdant/gostoso/gostoso-banner.jpg" fetchpriority="high">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style data-8b-part="tokens">
+@font-face { font-family: 'Verdant Titles'; src: url('/assets/verdant/verdant-titles-conthrax.otf') format('opentype'); font-style: normal; font-weight: 600; font-display: swap; }
 :root {
   --bg: #06060f;
   --bg-2: #0c0b1d;
@@ -64,7 +65,7 @@
   --font-base: 15px;
   --font-lg: clamp(18px, 2vw, 24px);
   --font-xl: clamp(26px, 4vw, 40px);
-  --font-display: var(--font);
+  --font-display: 'Verdant Titles', var(--font);
 }
 .footer { margin-top: clamp(40px, 6vw, 72px); padding: 24px 0 18px; border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, rgba(95, 143, 232, .06)); }
 .footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
@@ -91,6 +92,7 @@ img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); }
 ul { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
 .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }

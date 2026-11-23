@@ -60,7 +60,7 @@ const server = http.createServer((req, res) => {
     return sendText(res, 400, 'Requisição inválida', headOnly);
   }
 
-  const OLD_PAGES = { '/politica-de-privacidade.html': '/privacidade.html', '/eventos': '/#eventos', '/modofunk': '/#eventos', '/frenetika': '/#eventos', '/gostoso': '/#eventos', '/ressaka': '/#eventos' };
+  const OLD_PAGES = { '/politica-de-privacidade.html': '/privacidade.html', '/programacao': '/#eventos', '/programacao/index.html': '/#eventos', '/eventos': '/#eventos', '/modofunk': '/#eventos', '/frenetika': '/#eventos', '/gostoso': '/#eventos', '/ressaka': '/#eventos' };
   const oldTarget = OLD_PAGES[pathname.replace(/\/+$/, '')];
   if (oldTarget) {
     res.writeHead(301, { Location: oldTarget, 'Cache-Control': 'no-cache' });
