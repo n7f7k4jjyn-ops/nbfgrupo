@@ -4,6 +4,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { preparePixelHtml } = require('./lib/meta-pixel.cjs');
+const admin = require('./admin');
 
 const PUBLIC_ROOT = path.resolve(__dirname, 'public');
 const PORT = Number.parseInt(process.env.PORT || '3000', 10);
@@ -46,7 +47,6 @@ function sendText(res, status, message, headOnly = false) {
 const server = http.createServer((req, res) => {
   const method = req.method || 'GET';
   const headOnly = method === 'HEAD';
-  if (method !== 'GET' && !headOnly) {
     res.setHeader('Allow', 'GET, HEAD');
     return sendText(res, 405, 'Método não permitido', headOnly);
   }
@@ -58,6 +58,18 @@ const server = http.createServer((req, res) => {
     pathname = decodeURIComponent(requestUrl.pathname);
   } catch {
     return sendText(res, 400, 'Requisição inválida', headOnly);
+  }
+
+  if (admin.handle(req, res, pathname)) return;
+
+  if (method !== 'GET' && !headOnly) {
+    res.setHeader('Allow', 'GET, HEAD');
+    return sendText(res, 405, 'Método não permitido', headOnly);
+  }
+
+  if (pathname === '/admin') {
+    res.writeHead(302, { Location: '/admin/' });
+    return res.end();
   }
 
   const OLD_PAGES = { '/politica-de-privacidade.html': '/privacidade.html', '/programacao': '/#eventos', '/programacao/index.html': '/#eventos', '/eventos': '/#eventos', '/modofunk': '/#eventos', '/frenetika': '/#eventos', '/gostoso': '/#eventos', '/ressaka': '/#eventos' };

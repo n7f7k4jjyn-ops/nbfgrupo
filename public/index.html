@@ -941,19 +941,20 @@ window.addEventListener('verdant:motion', () => {
     window.lenis?.stop();
     viewer.showModal();
   };
-  document.querySelectorAll('.ev').forEach(card => {
-    const link = card.querySelector('.ev__art');
-    link.addEventListener('click', event => {
-      event.preventDefault();
-      open(link, {
-        event: true,
-        title: card.dataset.title,
-        when: card.dataset.when,
-        info: card.dataset.info,
-        main: link.querySelector('img').getAttribute('src'),
-        gallery: (card.dataset.gallery || '').split('|').filter(Boolean),
-        fb: card.dataset.fb
-      });
+  document.getElementById('eventosStrip').addEventListener('click', event => {
+    const link = event.target.closest('.ev__art');
+    if (!link) return;
+    const card = link.closest('.ev');
+    if (!card) return;
+    event.preventDefault();
+    open(link, {
+      event: true,
+      title: card.dataset.title,
+      when: card.dataset.when,
+      info: card.dataset.info,
+      main: link.querySelector('img').getAttribute('src'),
+      gallery: (card.dataset.gallery || '').split('|').filter(Boolean),
+      fb: card.dataset.fb
     });
   });
   document.querySelectorAll('.highlight').forEach(highlight => {
@@ -1113,5 +1114,64 @@ verdantStrip(document.getElementById('galeriaStrip'), { delegate: true });
   }
 })();
 </script>
+<script data-verdant-admin-agenda>
+(() => {
+  const strip = document.querySelector('#eventosStrip .gx__track');
+  if (!strip) return;
+  const month = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const weekday = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const dateLabel = value => {
+    if (!value) return {day:'',month:''};
+    const d = new Date(value + 'T12:00:00');
+    return {day:String(d.getDate()).padStart(2,'0'),month:month[d.getMonth()]};
+  };
+  const dateText = value => {
+    if (!value) return '';
+    const d = new Date(value + 'T12:00:00');
+    return weekday[d.getDay()].toUpperCase() + ' • ' + String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + d.getFullYear();
+  };
+  fetch('/api/events.json', {cache:'no-store'})
+    .then(r => { if (!r.ok) throw new Error('Agenda indisponível'); return r.json(); })
+    .then(events => {
+      if (!Array.isArray(events) || !events.length) return;
+      const cards = events.filter(e => e && e.published !== false && e.title && e.image);
+      if (!cards.length) return;
+      strip.replaceChildren(...cards.map(e => {
+        const d = dateLabel(e.date);
+        const when = [dateText(e.date), e.time].filter(Boolean).join(' • ');
+        const card = document.createElement('article');
+        card.className = 'ev';
+        card.dataset.title = e.title;
+        card.dataset.when = when;
+        card.dataset.info = e.description || '';
+        card.dataset.gallery = e.image;
+        if (e.link) card.dataset.fb = e.link;
+        const art = document.createElement('a');
+        art.className = 'ev__art'; art.href = e.image;
+        art.setAttribute('aria-label', 'Ver detalhes: ' + e.title);
+        const img = document.createElement('img');
+        img.src = e.image; img.alt = e.title + ' — Verdant Curitiba';
+        img.loading = 'lazy'; img.decoding = 'async';
+        art.append(img);
+        const badge = document.createElement('span');
+        badge.className = 'ev__date'; badge.setAttribute('aria-hidden','true');
+        const small = document.createElement('small'); small.textContent = d.month;
+        const strong = document.createElement('strong'); strong.textContent = d.day;
+        const bottom = document.createElement('small'); bottom.textContent = d.month;
+        badge.append(small,strong,bottom); art.append(badge);
+        const body = document.createElement('div'); body.className = 'ev__body';
+        const inner = document.createElement('div');
+        const title = document.createElement('h3'); title.textContent = e.title;
+        const summary = document.createElement('p'); summary.textContent = [e.time,e.location].filter(Boolean).join(' · ');
+        inner.append(title,summary); body.append(inner);
+        if (e.link) { const more=document.createElement('a'); more.className='ev__more'; more.href=e.link; more.target='_blank'; more.rel='noopener'; more.textContent='Informações ↗'; body.append(more); }
+        card.append(art,body); return card;
+      }));
+      strip.dispatchEvent(new Event('verdant:agenda-updated'));
+    })
+    .catch(error => console.warn('Agenda dinâmica:', error.message));
+})();
+</script>
+
 </body>
 </html>
