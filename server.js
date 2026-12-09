@@ -47,10 +47,6 @@ function sendText(res, status, message, headOnly = false) {
 const server = http.createServer((req, res) => {
   const method = req.method || 'GET';
   const headOnly = method === 'HEAD';
-    res.setHeader('Allow', 'GET, HEAD');
-    return sendText(res, 405, 'Método não permitido', headOnly);
-  }
-
   let pathname;
   let requestUrl;
   try {
@@ -67,6 +63,7 @@ const server = http.createServer((req, res) => {
     return sendText(res, 405, 'Método não permitido', headOnly);
   }
 
+  if (pathname === '/' && admin.isPanelHost(req) && !requestUrl.search) pathname = '/admin';
   if (pathname === '/admin') {
     res.writeHead(302, { Location: '/admin/' });
     return res.end();
@@ -117,7 +114,7 @@ const server = http.createServer((req, res) => {
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'X-Frame-Options': 'SAMEORIGIN',
     };
-    if (isPrivatePreview) headers['X-Robots-Tag'] = 'noindex, nofollow';
+    if (isPrivatePreview || pathname.startsWith('/admin/')) headers['X-Robots-Tag'] = 'noindex, nofollow';
     headers['Accept-Ranges'] = 'bytes';
     const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     let start = 0;
@@ -151,8 +148,9 @@ const server = http.createServer((req, res) => {
   });
 });
 
-if (require.main === module) {
-  preparePixelHtml(PUBLIC_ROOT);
+const startedByLiteSpeed = path.basename(module.parent?.filename || '') === 'lsnode.js';
+if (require.main === module || startedByLiteSpeed) {
+  if (!startedByLiteSpeed) preparePixelHtml(PUBLIC_ROOT);
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`Verdant pronta na porta ${PORT}`);
   });

@@ -46,7 +46,7 @@ main{padding:1.5rem;max-width:960px;width:100%}h2{margin-top:0}
     <a data-view="media">Mídia</a>
     <a data-view="pages">Páginas do site</a>
     <span class="sp"></span>
-    <a href="/" target="_blank" rel="noopener">Ver site ↗</a>
+    <a href="/index.html" target="_blank" rel="noopener">Ver site ↗</a>
     <a id="logout">Sair</a>
   </nav>
   <main id="view"></main>
@@ -68,11 +68,14 @@ function el(tag, props = {}, ...kids) {
 }
 
 async function api(path, opts = {}) {
-  const res = await fetch('/admin/api' + path, { ...opts, headers: { ...H, ...(opts.headers || {}) }, credentials: 'same-origin' });
+  const res = await fetch('/admin/api' + path, {
+    ...opts, headers: { ...H, ...(typeof opts.body === 'string' ? { 'Content-Type': 'application/json' } : {}), ...opts.headers },
+    credentials: 'same-origin'
+  });
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && path !== '/login') showLogin();
   if (!res.ok) throw new Error(data.error || 'Erro ' + res.status);
-  return data;
+  return path === '/events' ? { data, revision: res.headers.get('ETag') } : data;
 }
 
 function showLogin() { $('#app').style.display = 'none'; $('#login').style.display = 'block'; }
@@ -97,42 +100,113 @@ const views = {
   },
 
   async events(root) {
-    let events = await api('/events');
-    const msg = el('p', { class: 'msg' });
+    const [agenda, media] = await Promise.all([api('/events'), api('/media')]);
+    let events = agenda.data.map(event => ({ ...event, published: event.published !== false }));
+    let revision = agenda.revision;
+    const msg = el('p', { class: 'msg', ariaLive: 'polite' });
     const list = el('div');
     const field = (ev, key, label, type = 'text') => {
       const input = el('input', { type, value: ev[key] || '' });
       input.addEventListener('input', () => { ev[key] = input.value; });
-      return el('div', {}, el('label', {}, label), input);
+      return el('label', {}, label, input);
     };
+    const checkbox = (ev, key, label) => {
+      const input = el('input', { type: 'checkbox', checked: ev[key] === true, style: 'width:auto' });
+      input.addEventListener('change', () => { ev[key] = input.checked; });
+      return el('label', {}, input, ' ' + label);
+    };
+    const mediaLines = (ev, key, label) => {
+      const input = el('textarea', { rows: 3, value: (ev[key] || []).join('\n') });
+      input.addEventListener('input', () => { ev[key] = input.value.split('\n').map(line => line.trim()).filter(Boolean); });
+      return el('label', {}, label, input);
+    };
+    const artField = ev => {
+      const input = el('input', { value: ev.image || '', placeholder: '/assets/… ou https://…' });
+      const picker = el('select', { ariaLabel: 'Selecionar arte enviada' }, el('option', { value: '' }, 'Selecionar arte enviada'),
+        ...media.map(item => el('option', { value: item.url }, item.name)));
+      picker.value = media.some(item => item.url === ev.image) ? ev.image : '';
+      const setImage = value => {
+        if (ev.image !== value) {
+          ev.image = value;
+          ev.alt = '';
+          ev.imageWidth = ev.imageHeight = null;
+        }
+      };
+      input.addEventListener('input', () => { setImage(input.value); picker.value = input.value; });
+      picker.addEventListener('change', () => { if (picker.value) { input.value = picker.value; setImage(picker.value); } });
+      const upload = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' });
+      upload.addEventListener('change', async () => {
+        const file = upload.files[0];
+        if (!file) return;
+        upload.disabled = save.disabled = true;
+        try {
+          const item = await api('/media', { method: 'POST', headers: { 'X-File-Name': encodeURIComponent(file.name) }, body: file });
+          media.push(item);
+          setImage(item.url);
+          draw();
+          status('Arte enviada e selecionada. Salve a agenda para aplicar.', true);
+        } catch (error) {
+          status(error.message);
+        } finally {
+          upload.disabled = save.disabled = false;
+          upload.value = '';
+        }
+      });
+      return el('div', {}, el('label', {}, 'Arte principal', input), picker, el('label', {}, 'Enviar uma arte', upload));
+    };
+    function status(message, ok = false) {
+      msg.className = ok ? 'msg ok' : 'msg';
+      msg.textContent = message;
+    }
     function draw() {
       list.replaceChildren(...events.map((ev, i) => {
-        const desc = el('textarea', { rows: 3, value: ev.description || '' });
+        const desc = el('textarea', { rows: 4, value: ev.description || '' });
         desc.addEventListener('input', () => { ev.description = desc.value; });
-        const pub = el('input', { type: 'checkbox', checked: ev.published !== false, style: 'width:auto' });
-        pub.addEventListener('change', () => { ev.published = pub.checked; });
         return el('div', { class: 'card' },
           field(ev, 'title', 'Título'),
-          el('div', { class: 'row2' }, field(ev, 'date', 'Data', 'date'), field(ev, 'time', 'Horário (ex: 22h)')),
+          el('div', { class: 'row2' }, field(ev, 'date', 'Data', 'date'), field(ev, 'time', 'Horário')),
           field(ev, 'location', 'Local'),
-          el('label', {}, 'Descrição'), desc,
-          el('div', { class: 'row2' }, field(ev, 'image', 'Imagem (URL ou /uploads/...)'), field(ev, 'link', 'Link (ingressos/lista)')),
-          el('label', {}, pub, ' Publicado no site'),
+          field(ev, 'summary', 'Resumo no card'),
+          el('label', {}, 'Descrição', desc),
+          artField(ev),
+          el('div', { class: 'row2' }, field(ev, 'link', 'Link de lista ou ingresso'), field(ev, 'linkLabel', 'Texto do link')),
+          el('details', {}, el('summary', {}, 'Cor, galeria, vídeos e destaque'),
+            field(ev, 'color', 'Cor do card (#RRGGBB)'),
+            field(ev, 'alt', 'Descrição acessível da arte'),
+            mediaLines(ev, 'gallery', 'Artes da galeria (um endereço por linha)'),
+            mediaLines(ev, 'slides', 'Artes rotativas do card (um endereço por linha)'),
+            field(ev, 'cardVideo', 'Vídeo do card'),
+            field(ev, 'video', 'Vídeo dos detalhes'),
+            field(ev, 'highlightVideo', 'Vídeo do destaque'),
+            checkbox(ev, 'featured', 'Exibir nos destaques')),
+          checkbox(ev, 'published', 'Publicado no site'),
           el('div', { style: 'display:flex;gap:.5rem;margin-top:.8rem' },
-            el('button', { class: 'btn ghost', type: 'button', onclick: () => { if (i > 0) { [events[i - 1], events[i]] = [events[i], events[i - 1]]; draw(); } } }, '↑'),
-            el('button', { class: 'btn ghost', type: 'button', onclick: () => { if (i < events.length - 1) { [events[i + 1], events[i]] = [events[i], events[i + 1]]; draw(); } } }, '↓'),
-            el('button', { class: 'btn danger', type: 'button', onclick: () => { if (confirm('Remover este evento?')) { events.splice(i, 1); draw(); } } }, 'Remover')));
+            el('button', { class: 'btn ghost', type: 'button', disabled: i === 0, onclick: () => { [events[i - 1], events[i]] = [events[i], events[i - 1]]; draw(); } }, 'Subir'),
+            el('button', { class: 'btn ghost', type: 'button', disabled: i === events.length - 1, onclick: () => { [events[i + 1], events[i]] = [events[i], events[i + 1]]; draw(); } }, 'Descer'),
+            el('button', { class: 'btn danger', type: 'button', onclick: () => { if (confirm('Remover este evento da agenda?')) { events.splice(i, 1); draw(); } } }, 'Remover')));
       }));
     }
+    const save = el('button', { class: 'btn', onclick: async () => {
+      save.disabled = true;
+      list.inert = true;
+      try {
+        const updated = await api('/events', { method: 'PUT', headers: { 'If-Match': revision }, body: JSON.stringify(events) });
+        events = updated.data;
+        revision = updated.revision;
+        draw();
+        status('Agenda salva.', true);
+      } catch (error) {
+        status(error.message);
+      } finally {
+        list.inert = false;
+        save.disabled = false;
+      }
+    } }, 'Salvar alterações');
     draw();
     root.append(el('h2', {}, 'Agenda'),
-      el('p', { class: 'mut' }, 'Os eventos publicados ficam disponíveis em /api/events.json.'),
       el('div', { style: 'display:flex;gap:.5rem;margin-bottom:1rem' },
         el('button', { class: 'btn ghost', onclick: () => { events.push({ title: 'Novo evento', published: false }); draw(); } }, '+ Novo evento'),
-        el('button', { class: 'btn', onclick: async () => {
-          try { events = await api('/events', { method: 'PUT', body: JSON.stringify(events) }); draw(); msg.className = 'msg ok'; msg.textContent = 'Salvo.'; }
-          catch (e) { msg.className = 'msg'; msg.textContent = e.message; }
-        } }, 'Salvar alterações')),
+        save),
       msg, list);
   },
 
@@ -146,10 +220,18 @@ const views = {
         el('div', { class: 'mut', style: 'word-break:break-all;font-size:.75rem' }, m.url),
         el('div', { style: 'display:flex;gap:.4rem;margin-top:.4rem' },
           el('button', { class: 'btn ghost', onclick: () => navigator.clipboard.writeText(location.origin + m.url) }, 'Copiar'),
-          el('button', { class: 'btn danger', onclick: async () => { if (confirm('Apagar imagem?')) { await api('/media/' + encodeURIComponent(m.name), { method: 'DELETE' }); load(); } } }, 'Apagar')))));
+          el('button', { class: 'btn danger', onclick: async () => { if (!confirm('Apagar imagem?')) return;
+            try {
+              await api('/media/' + encodeURIComponent(m.name), { method: 'DELETE' });
+              msg.textContent = 'Imagem removida.';
+              await load();
+            } catch (error) {
+              msg.className = 'msg';
+              msg.textContent = error.message;
+            } } }, 'Apagar')))));
       if (!items.length) grid.append(el('p', { class: 'mut' }, 'Nenhuma imagem enviada.'));
     }
-    const file = el('input', { type: 'file', accept: '.jpg,.jpeg,.png,.webp,.svg,image/*' });
+    const file = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' });
     file.addEventListener('change', async () => {
       const f = file.files[0]; if (!f) return;
       try {
@@ -162,7 +244,7 @@ const views = {
   },
 
   async pages(root) {
-    const pages = [['Início / agenda', '/'], ['Listas', '/listas/'], ['Scope Connect', '/scopeconnect/'],
+    const pages = [['Início / agenda', '/index.html'], ['Listas', '/listas/'], ['Scope Connect', '/scopeconnect/'],
       ['Política de privacidade', '/politica-de-privacidade.html'], ['Termos de uso', '/termos-de-uso.html'], ['Exclusão de dados', '/exclusao-de-dados.html']];
     root.append(el('h2', {}, 'Páginas do site'),
       ...pages.map(([n, u]) => el('div', { class: 'card' }, el('strong', {}, n), ' ', el('a', { href: u, target: '_blank', rel: 'noopener', style: 'color:var(--acc)' }, u))));

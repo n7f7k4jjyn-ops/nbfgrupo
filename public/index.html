@@ -702,6 +702,7 @@ window.addEventListener('verdant:motion', () => {
     if (!view) return;
     const track = view.querySelector('.gx__track');
     const originals = [...track.children];
+    if (!originals.length) return;
     const SPEED = opts.speed || 26;
     let clones = [], setW = 0, pos = 0, pending = 0, speed = 0, hold = 0, running = false, onscreen = true, last = 0;
     let drag = null, moved = false, hover = false;
@@ -811,8 +812,6 @@ window.addEventListener('verdant:motion', () => {
     }).observe(view);
     build(); wake();
   };
-  strip(document.getElementById('eventosStrip'), { speed: 22, pauseOnHover: false });
-  window.addEventListener('DOMContentLoaded', () => {});
   window.verdantStrip = strip;
 })();
 </script>
@@ -917,7 +916,8 @@ window.addEventListener('verdant:motion', () => {
     title.textContent = config.title;
     when.textContent = (config.when || '').replace(EMOJI, '').replace(/\s+/g, ' ').trim();
     renderInfo(info, config.info);
-    more.hidden = !config.fb; if (config.fb) more.href = config.fb;
+    more.hidden = !config.fb;
+    if (config.fb) { more.href = config.fb; more.textContent = (config.linkLabel || 'Lista FREE') + ' ↗'; }
     info.hidden = !info.childNodes.length;
     const items = [];
     if (config.video) items.push({ video: config.video, poster: config.main });
@@ -935,6 +935,7 @@ window.addEventListener('verdant:motion', () => {
       else { video.onended = null; timer = setTimeout(() => go((at + 1) % items.length), 4000); }
     };
     const go = i => { at = i; show(items[i], i); mark(i); schedule(); };
+    if (!items.length) return;
     show(items[0], 0);
     nav = items.length > 1 ? d => go((at + d + items.length) % items.length) : null;
     if (nav) schedule();
@@ -954,7 +955,9 @@ window.addEventListener('verdant:motion', () => {
       info: card.dataset.info,
       main: link.querySelector('img').getAttribute('src'),
       gallery: (card.dataset.gallery || '').split('|').filter(Boolean),
-      fb: card.dataset.fb
+      video: card.dataset.video,
+      fb: card.dataset.fb,
+      linkLabel: card.dataset.linkLabel
     });
   });
   document.querySelectorAll('.highlight').forEach(highlight => {
@@ -991,7 +994,102 @@ window.addEventListener('verdant:motion', () => {
 verdantStrip(document.getElementById('galeriaStrip'), { delegate: true });
 </script>
 <script data-8b-part="section-script:cards">
-(() => {
+(async () => {
+  const eventStrip = document.getElementById('eventosStrip');
+  const track = eventStrip.querySelector('.gx__track');
+  const dateParts = value => new Date(value + 'T12:00:00Z');
+  const dayFormat = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' });
+  const monthFormat = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' });
+  const fullDateFormat = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' });
+  const shortLabel = value => value.charAt(0).toUpperCase() + value.slice(1).replace('.', '');
+  const node = (tag, text, className) => {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  };
+  const safeUrl = value => {
+    if (typeof value !== 'string' || !/^(?:\/(?!\/)|https?:\/\/)/i.test(value) || /[\\|\s]/.test(value)) return '';
+    return value;
+  };
+  const mediaList = values => (Array.isArray(values) ? values.map(safeUrl).filter(Boolean) : []);
+  const cardFor = event => {
+    const card = node('article', '', 'ev');
+    const date = dateParts(event.date);
+    const validDate = Number.isFinite(+date);
+    card.dataset.title = event.title;
+    card.dataset.when = [validDate && dayFormat.format(date).toUpperCase().replace('.', ''),
+      validDate && fullDateFormat.format(date).replaceAll('/', '.'), event.time].filter(Boolean).join(' • ');
+    card.dataset.info = [event.description, event.location].filter(Boolean).join('\n\n');
+    card.dataset.gallery = mediaList(event.gallery).join('|');
+    card.dataset.slides = mediaList(event.slides).join('|');
+    card.dataset.video = safeUrl(event.video);
+    card.dataset.fb = safeUrl(event.link);
+    card.dataset.linkLabel = event.linkLabel || 'Informações';
+    if (/^#[a-f0-9]{6}$/i.test(event.color)) card.style.setProperty('--c', event.color);
+    const art = node('a', '', 'ev__art');
+    art.href = event.image;
+    art.setAttribute('aria-label', 'Ver detalhes: ' + event.title);
+    const image = node('img');
+    image.src = event.image;
+    image.alt = event.alt || event.title + ' — Verdant Curitiba';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    if (event.imageWidth && event.imageHeight) {
+      image.width = event.imageWidth;
+      image.height = event.imageHeight;
+    }
+    art.append(image);
+    const cardClip = safeUrl(event.cardVideo);
+    if (cardClip) {
+      const video = node('video');
+      video.dataset.src = cardClip;
+      video.poster = event.image;
+      video.defaultMuted = video.muted = video.loop = video.playsInline = true;
+      video.preload = 'none';
+      video.setAttribute('aria-hidden', 'true');
+      video.tabIndex = -1;
+      art.append(video);
+    }
+    if (validDate) {
+      const dateBadge = node('span', '', 'ev__date');
+      dateBadge.setAttribute('aria-hidden', 'true');
+      dateBadge.append(node('small', shortLabel(dayFormat.format(date))), node('strong', String(date.getUTCDate()).padStart(2, '0')),
+        node('small', shortLabel(monthFormat.format(date))));
+      art.append(dateBadge);
+    }
+    const body = node('div', '', 'ev__body');
+    const summary = node('div');
+    summary.append(node('h3', event.title), node('p', event.summary || [event.time, event.location].filter(Boolean).join(' · ')));
+    body.append(summary);
+    if (card.dataset.fb) {
+      const link = node('a', card.dataset.linkLabel + ' ↗', 'ev__more');
+      link.href = card.dataset.fb;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      body.append(link);
+    }
+    card.append(art, body);
+    return card;
+  };
+  let managed = null;
+  try {
+    const response = await fetch('/api/events.json', { cache: 'no-store', signal: AbortSignal.timeout(3500) });
+    if (!response.ok) throw new Error('Agenda indisponível');
+    const events = await response.json();
+    if (!Array.isArray(events)) throw new Error('Formato da agenda inválido');
+    managed = events.filter(event => event?.title && safeUrl(event.image));
+    track.replaceChildren(...managed.map(cardFor));
+    const intro = document.querySelector('#eventos .block__head p');
+    const dates = managed.map(event => dateParts(event.date)).filter(date => Number.isFinite(+date)).sort((a, b) => a - b);
+    intro.textContent = dates.length
+      ? fullDateFormat.formatRange(dates[0], dates.at(-1)) + ' · Eventos para maiores de 18 anos.'
+      : 'Nenhum evento publicado no momento.';
+  } catch (error) {
+    console.warn('Agenda dinâmica:', error.message);
+  }
+  verdantStrip(eventStrip, { speed: 22, pauseOnHover: false });
+
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seen = new Map();
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => seen.get(entry.target)?.(entry.isIntersecting)), { threshold: .25 }) : null;
@@ -1044,6 +1142,7 @@ verdantStrip(document.getElementById('galeriaStrip'), { delegate: true });
         if (turnOn) { clip.muted = false; label(true); clip.play().catch(() => { clip.muted = true; label(false); }); }
       });
       document.addEventListener('verdant-mute', () => { clip.muted = true; label(false); });
+      if (card.getAttribute('aria-hidden') === 'true') sound.tabIndex = -1;
       card.append(sound);
     } else if (clip) clip.remove();
   });
@@ -1051,16 +1150,33 @@ verdantStrip(document.getElementById('galeriaStrip'), { delegate: true });
   const highlightLink = highlightStrip?.querySelector('.highlight');
   const highlightVideo = highlightLink?.querySelector('video');
   const highlightPoster = highlightLink?.querySelector('.highlight__poster');
-  if (highlightStrip && highlightLink && highlightVideo && highlightPoster && !still && !navigator.connection?.saveData && 'IntersectionObserver' in window) {
-    highlightVideo.defaultPlaybackRate = 1.5;
-    highlightVideo.addEventListener('loadedmetadata', () => { highlightVideo.playbackRate = 1.5; });
-    const slides = [
+  if (highlightStrip && highlightLink && highlightVideo && highlightPoster) {
+    const original = [
       { src: 'assets/verdant/eventos-26-29nov/destaques/start-me-up-26nov-loop.mp4', poster: 'assets/verdant/eventos-26-29nov/start-me-up-26nov.webp', title: 'Start Me Up', label: 'Ver detalhes do evento Start Me Up' },
       { src: 'assets/verdant/eventos-26-29nov/destaques/frenetika-27nov-loop.mp4', poster: 'assets/verdant/eventos-26-29nov/frenetika-27nov.webp', title: 'Frenétika', label: 'Ver detalhes do evento Frenétika' },
       { src: 'assets/verdant/eventos-26-29nov/destaques/brabas-28nov-loop.mp4', poster: 'assets/verdant/eventos-26-29nov/brabas-28nov.webp', title: 'Brabas', label: 'Ver detalhes do evento Brabas' },
       { src: 'assets/verdant/eventos-26-29nov/destaques/ressaka-29nov-loop.mp4', poster: 'assets/verdant/eventos-26-29nov/ressaka-29nov.webp', title: 'Ressaka', label: 'Ver detalhes do evento Ressaka' },
       { src: 'assets/verdant/eventos-26-29nov/destaques/halloween-circus-fotos-cta.mp4', poster: 'assets/verdant/halloween-circus/halloween-circus-identidade.webp', href: 'halloween/#galeria', label: 'Ver as fotos do Halloween Circus' }
     ];
+    const slides = managed ? [
+      ...managed.filter(event => event.featured).map(event => ({
+        src: safeUrl(event.highlightVideo), poster: event.image, title: event.title,
+        label: 'Ver detalhes do evento ' + event.title
+      })),
+      original.at(-1)
+    ] : original;
+    const updateLink = slide => {
+      highlightLink.href = slide.href || '#eventos';
+      highlightLink.setAttribute('aria-label', slide.label);
+      if (slide.title) highlightLink.dataset.eventTitle = slide.title;
+      else highlightLink.removeAttribute('data-event-title');
+      highlightPoster.src = slide.poster;
+      highlightVideo.poster = slide.poster;
+    };
+    updateLink(slides[0]);
+    if (still || navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
+    highlightVideo.defaultPlaybackRate = 1.5;
+    highlightVideo.addEventListener('loadedmetadata', () => { highlightVideo.playbackRate = 1.5; });
     let active = false, current = 0, changeTimer = 0;
     const stop = () => {
       clearTimeout(changeTimer);
@@ -1074,12 +1190,14 @@ verdantStrip(document.getElementById('galeriaStrip'), { delegate: true });
       clearTimeout(changeTimer);
       highlightLink.classList.add('is-changing');
       changeTimer = window.setTimeout(() => {
-        highlightLink.href = slide.href || '#eventos';
-        highlightLink.setAttribute('aria-label', slide.label);
-        if (slide.title) highlightLink.dataset.eventTitle = slide.title;
-        else highlightLink.removeAttribute('data-event-title');
+        updateLink(slide);
         highlightVideo.pause();
-        highlightVideo.poster = slide.poster;
+        if (!slide.src) {
+          highlightVideo.removeAttribute('src');
+          highlightVideo.load();
+          highlightLink.classList.remove('is-changing');
+          return;
+        }
         highlightVideo.onloadeddata = () => {
           highlightPoster.src = slide.poster;
           requestAnimationFrame(() => highlightLink.classList.remove('is-changing'));
@@ -1114,64 +1232,5 @@ verdantStrip(document.getElementById('galeriaStrip'), { delegate: true });
   }
 })();
 </script>
-<script data-verdant-admin-agenda>
-(() => {
-  const strip = document.querySelector('#eventosStrip .gx__track');
-  if (!strip) return;
-  const month = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-  const weekday = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  const dateLabel = value => {
-    if (!value) return {day:'',month:''};
-    const d = new Date(value + 'T12:00:00');
-    return {day:String(d.getDate()).padStart(2,'0'),month:month[d.getMonth()]};
-  };
-  const dateText = value => {
-    if (!value) return '';
-    const d = new Date(value + 'T12:00:00');
-    return weekday[d.getDay()].toUpperCase() + ' • ' + String(d.getDate()).padStart(2,'0') + '.' + String(d.getMonth()+1).padStart(2,'0') + '.' + d.getFullYear();
-  };
-  fetch('/api/events.json', {cache:'no-store'})
-    .then(r => { if (!r.ok) throw new Error('Agenda indisponível'); return r.json(); })
-    .then(events => {
-      if (!Array.isArray(events) || !events.length) return;
-      const cards = events.filter(e => e && e.published !== false && e.title && e.image);
-      if (!cards.length) return;
-      strip.replaceChildren(...cards.map(e => {
-        const d = dateLabel(e.date);
-        const when = [dateText(e.date), e.time].filter(Boolean).join(' • ');
-        const card = document.createElement('article');
-        card.className = 'ev';
-        card.dataset.title = e.title;
-        card.dataset.when = when;
-        card.dataset.info = e.description || '';
-        card.dataset.gallery = e.image;
-        if (e.link) card.dataset.fb = e.link;
-        const art = document.createElement('a');
-        art.className = 'ev__art'; art.href = e.image;
-        art.setAttribute('aria-label', 'Ver detalhes: ' + e.title);
-        const img = document.createElement('img');
-        img.src = e.image; img.alt = e.title + ' — Verdant Curitiba';
-        img.loading = 'lazy'; img.decoding = 'async';
-        art.append(img);
-        const badge = document.createElement('span');
-        badge.className = 'ev__date'; badge.setAttribute('aria-hidden','true');
-        const small = document.createElement('small'); small.textContent = d.month;
-        const strong = document.createElement('strong'); strong.textContent = d.day;
-        const bottom = document.createElement('small'); bottom.textContent = d.month;
-        badge.append(small,strong,bottom); art.append(badge);
-        const body = document.createElement('div'); body.className = 'ev__body';
-        const inner = document.createElement('div');
-        const title = document.createElement('h3'); title.textContent = e.title;
-        const summary = document.createElement('p'); summary.textContent = [e.time,e.location].filter(Boolean).join(' · ');
-        inner.append(title,summary); body.append(inner);
-        if (e.link) { const more=document.createElement('a'); more.className='ev__more'; more.href=e.link; more.target='_blank'; more.rel='noopener'; more.textContent='Informações ↗'; body.append(more); }
-        card.append(art,body); return card;
-      }));
-      window.verdantStrip?.(document.getElementById('eventosStrip'), { speed: 22, pauseOnHover: false });
-    })
-    .catch(error => console.warn('Agenda dinâmica:', error.message));
-})();
-</script>
-
 </body>
 </html>

@@ -3,101 +3,193 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const sharp = require('sharp');
+const seed = require('./lib/verdant-agenda-seed.json');
 
-const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
+const HOST = 'scpadmin.verdantcwb.com';
+const HOSTINGER_ROOT = __dirname.match(/^(.*\/domains\/verdantcwb\.com\/scpadmin)\/hbuilds\//)?.[1];
+const DATA_DIR = path.resolve(process.env.DATA_DIR || (HOSTINGER_ROOT ? path.join(HOSTINGER_ROOT, 'agenda-data') : path.join(__dirname, 'data')));
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const EVENTS_FILE = path.join(DATA_DIR, 'events.json');
-const SESSION_COOKIE = 'verdant_admin';
-const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
-const MAX_JSON_BYTES = 512 * 1024;
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
-const IMAGE_TYPES = Object.freeze({
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
-  '.webp': 'image/webp',
-  '.svg': 'image/svg+xml',
-});
-
+const SESSION_DIR = path.join(DATA_DIR, 'sessions');
+const SESSION_TTL = 8 * 60 * 60 * 1000;
+const ATTEMPT_WINDOW = 15 * 60 * 1000;
+const MAX_UPLOAD = 5 * 1024 * 1024;
+const FORMATS = { '.jpg': 'jpeg', '.jpeg': 'jpeg', '.png': 'png', '.webp': 'webp' };
+const TYPES = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', svg: 'image/svg+xml' };
 const attempts = new Map();
+let ready = false;
 
-function adminPassword() {
-  return process.env.ADMIN_PASSWORD || '';
+function fail(status, message) {
+  throw Object.assign(new Error(message), { status });
 }
 
-function secret() {
-  return crypto.createHash('sha256').update(`verdant:${process.env.ADMIN_SECRET || adminPassword()}`).digest();
+function initializeStorage() {
+  if (ready) return;
+  fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true, mode: 0o700 });
+  fs.mkdirSync(SESSION_DIR, { recursive: true, mode: 0o700 });
+  if (!fs.existsSync(EVENTS_FILE)) {
+    const previous = [path.join(__dirname, 'data')];
+    if (HOSTINGER_ROOT) {
+      const versions = path.join(HOSTINGER_ROOT, 'hbuilds', 'versions');
+      previous.push(...fs.readdirSync(versions).sort().reverse().map(name => path.join(versions, name, 'nodejs', 'data')));
+    }
+    for (const source of previous) {
+      if (source === DATA_DIR) continue;
+      const oldUploads = path.join(source, 'uploads');
+      if (fs.existsSync(oldUploads)) {
+        for (const item of fs.readdirSync(oldUploads, { withFileTypes: true })) {
+          if (!item.isFile() || !imageType(item.name)) continue;
+          copyIfMissing(path.join(oldUploads, item.name), path.join(UPLOAD_DIR, item.name));
+        }
+      }
+      const oldEvents = path.join(source, 'events.json');
+      if (!fs.existsSync(EVENTS_FILE) && fs.existsSync(oldEvents)) copyIfMissing(oldEvents, EVENTS_FILE);
+    }
+  }
+  ready = true;
 }
 
-function safeEqual(a, b) {
-  const ha = crypto.createHash('sha256').update(String(a)).digest();
-  const hb = crypto.createHash('sha256').update(String(b)).digest();
-  return crypto.timingSafeEqual(ha, hb);
+function copyIfMissing(source, target) {
+  try {
+    fs.copyFileSync(source, target, fs.constants.COPYFILE_EXCL);
+    fs.chmodSync(target, 0o600);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+  }
 }
 
-function sign(value) {
-  return crypto.createHmac('sha256', secret()).update(value).digest('base64url');
+function loadEvents() {
+  initializeStorage();
+  try {
+    const events = JSON.parse(fs.readFileSync(EVENTS_FILE, 'utf8'));
+    if (!Array.isArray(events)) throw new Error('Agenda persistida inválida');
+    return events;
+  } catch (error) {
+    if (error.code === 'ENOENT') return seed;
+    throw error;
+  }
+}
+
+function saveEvents(events) {
+  const tmp = path.join(DATA_DIR, 'events-' + crypto.randomUUID() + '.tmp');
+  try {
+    fs.writeFileSync(tmp, JSON.stringify(events, null, 2), { mode: 0o600, flag: 'wx' });
+    fs.renameSync(tmp, EVENTS_FILE);
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
+}
+
+function mutateAgenda(change) {
+  initializeStorage();
+  const lock = path.join(DATA_DIR, 'agenda.lock');
+  try {
+    fs.mkdirSync(lock, { mode: 0o700 });
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    const current = fs.statSync(lock, { throwIfNoEntry: false });
+    if (current && Date.now() - current.mtimeMs > 60_000) fs.rmdirSync(lock);
+    fail(409, 'A agenda está sendo atualizada. Tente novamente.');
+  }
+  try {
+    return change();
+  } finally {
+    fs.rmdirSync(lock);
+  }
+}
+
+function revision(events) {
+  return '"' + crypto.createHash('sha256').update(JSON.stringify(events)).digest('hex') + '"';
+}
+
+function isPanelHost(req) {
+  return Boolean(HOSTINGER_ROOT || req.headers.host?.toLowerCase() === HOST);
+}
+
+function useSecureCookie(req) {
+  return Boolean(HOSTINGER_ROOT || process.env.NODE_ENV === 'production' || isPanelHost(req) || req.socket.encrypted);
+}
+
+function cookieName(req) {
+  return useSecureCookie(req) ? '__Host-verdant_admin' : 'verdant_admin';
+}
+
+function cookie(req, token, age) {
+  return cookieName(req) + '=' + token + '; HttpOnly; SameSite=Strict; Path=/; Max-Age=' + age + (useSecureCookie(req) ? '; Secure' : '');
+}
+
+function sessionPath(req) {
+  const prefix = cookieName(req) + '=';
+  const token = (req.headers.cookie || '').split(';').map(part => part.trim()).find(part => part.startsWith(prefix))?.slice(prefix.length);
+  if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
+  return path.join(SESSION_DIR, sessionKey(token));
+}
+
+function sessionKey(token) {
+  return crypto.createHash('sha256').update(token).update('\0').update(process.env.ADMIN_PASSWORD || '').digest('hex');
+}
+
+function authenticated(req) {
+  const file = sessionPath(req);
+  if (!file) return false;
+  const stat = fs.statSync(file, { throwIfNoEntry: false });
+  return Boolean(stat && Date.now() - stat.mtimeMs < SESSION_TTL);
 }
 
 function createSession() {
-  const payload = String(Date.now() + SESSION_TTL_MS);
-  return `${payload}.${sign(payload)}`;
-}
-
-function parseCookies(header = '') {
-  const out = {};
-  for (const part of header.split(';')) {
-    const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+  for (const name of fs.readdirSync(SESSION_DIR)) {
+    const file = path.join(SESSION_DIR, name);
+    const stat = fs.statSync(file, { throwIfNoEntry: false });
+    if (stat && Date.now() - stat.mtimeMs >= SESSION_TTL) fs.rmSync(file, { force: true });
   }
-  return out;
+  const token = crypto.randomBytes(32).toString('hex');
+  fs.writeFileSync(path.join(SESSION_DIR, sessionKey(token)), '', { mode: 0o600, flag: 'wx' });
+  return token;
 }
 
-function isAuthenticated(req) {
-  if (!adminPassword()) return false;
-  const token = parseCookies(req.headers.cookie)[SESSION_COOKIE];
-  if (!token) return false;
-  const [payload, signature] = token.split('.');
-  if (!payload || !signature || !safeEqual(signature, sign(payload))) return false;
-  return Number(payload) > Date.now();
+function sameOriginMutation(req) {
+  if (req.headers['x-requested-with'] !== 'verdant-admin') return false;
+  if (['cross-site', 'same-site'].includes(req.headers['sec-fetch-site'])) return false;
+  const origin = req.headers.origin;
+  const expected = (useSecureCookie(req) ? 'https://' : 'http://') + (HOSTINGER_ROOT ? HOST : req.headers.host);
+  return !origin || origin === expected;
 }
 
-function sendJson(res, status, data, extraHeaders = {}) {
-  const body = Buffer.from(JSON.stringify(data), 'utf8');
+function sendJson(req, res, status, data, headers = {}) {
+  const body = Buffer.from(JSON.stringify(data));
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': body.length,
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
-    ...extraHeaders,
+    ...headers,
   });
-  res.end(body);
+  res.end(req.method === 'HEAD' ? undefined : body);
 }
 
-function readBody(req, limit) {
-  return new Promise((resolve, reject) => {
-    const chunks = [];
-    let size = 0;
-    req.on('data', (chunk) => {
-      size += chunk.length;
-      if (size > limit) {
-        reject(Object.assign(new Error('Conteúdo muito grande'), { status: 413 }));
-        req.destroy();
-        return;
-      }
-      chunks.push(chunk);
-    });
-    req.on('end', () => resolve(Buffer.concat(chunks)));
-    req.on('error', reject);
-  });
+async function readBody(req, limit) {
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+    length += chunk.length;
+    if (length > limit) {
+      req.resume();
+      fail(413, 'Conteúdo muito grande');
+    }
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
 }
 
 async function readJson(req) {
-  const raw = await readBody(req, MAX_JSON_BYTES);
+  if (req.headers['content-type']?.split(';')[0] !== 'application/json') fail(415, 'Envie os dados em JSON.');
+  const buffer = await readBody(req, 1024 * 1024);
   try {
-    return JSON.parse(raw.toString('utf8') || '{}');
+    return JSON.parse(buffer.toString('utf8'));
   } catch {
-    throw Object.assign(new Error('JSON inválido'), { status: 400 });
+    fail(400, 'JSON inválido');
   }
 }
 
@@ -105,209 +197,234 @@ function text(value, max) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
 }
 
-function normalizeEvents(input) {
-  if (!Array.isArray(input) || input.length > 200) {
-    throw Object.assign(new Error('Lista de eventos inválida'), { status: 400 });
+function checkedUrl(value) {
+  const url = text(value, 1000);
+  if (!url) return '';
+  if (/[\\|\u0000-\u0020\u007f]/.test(url) || !/^(?:\/(?!\/)|https?:\/\/)/i.test(url) || !URL.canParse(url, 'https://' + HOST)) {
+    fail(400, 'Use um endereço válido começando com /, https:// ou http://.');
   }
-  return input.map((e) => {
-    const title = text(e && e.title, 120);
-    if (!title) throw Object.assign(new Error('Todo evento precisa de título'), { status: 400 });
+  const parsed = new URL(url, 'https://' + HOST);
+  if (parsed.username || parsed.password) fail(400, 'Endereço de mídia ou link inválido.');
+  return url;
+}
+
+function uploadReference(value) {
+  if (!value || !URL.canParse(value, 'https://' + HOST)) return '';
+  const url = new URL(value, 'https://' + HOST);
+  if (url.hostname !== HOST || !url.pathname.startsWith('/uploads/')) return '';
+  try {
+    const name = decodeURIComponent(url.pathname.slice('/uploads/'.length));
+    return name === path.basename(name) ? name : '';
+  } catch {
+    return '';
+  }
+}
+
+function mediaReferences(event) {
+  return [event.image, event.video, event.cardVideo, event.highlightVideo, event.link, ...(event.gallery || []), ...(event.slides || [])];
+}
+
+function normalizeEvents(input) {
+  if (!Array.isArray(input) || input.length > 200) fail(400, 'A agenda aceita até 200 eventos.');
+  const ids = new Set();
+  return input.map(e => {
+    const title = text(e?.title, 120);
+    if (!title) fail(400, 'Todo evento precisa de título.');
+    const id = text(e.id, 60) || crypto.randomUUID();
+    if (ids.has(id)) fail(400, 'Há eventos com o mesmo identificador.');
+    ids.add(id);
     const date = text(e.date, 10);
-    if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-      throw Object.assign(new Error('Data inválida (use AAAA-MM-DD)'), { status: 400 });
+    const stamp = new Date(date + 'T00:00:00Z');
+    if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(+stamp) || stamp.toISOString().slice(0, 10) !== date)) {
+      fail(400, 'Data inválida em ' + title + '.');
     }
-    const image = text(e.image, 300);
-    if (image && !/^(\/|https:\/\/)/.test(image)) {
-      throw Object.assign(new Error('Imagem deve começar com / ou https://'), { status: 400 });
-    }
-    const link = text(e.link, 500);
-    if (link && !/^(\/|https?:\/\/)/.test(link)) {
-      throw Object.assign(new Error('Link deve começar com / ou http(s)://'), { status: 400 });
-    }
-    return {
-      id: text(e.id, 60) || crypto.randomUUID(),
-      title,
-      date,
-      time: text(e.time, 20),
-      location: text(e.location, 120),
-      description: text(e.description, 2000),
-      image,
-      link,
-      published: e.published !== false,
+    const urls = values => (Array.isArray(values) ? values.slice(0, 40).map(checkedUrl).filter(Boolean) : []);
+    const event = {
+      id, title, date,
+      time: text(e.time, 60),
+      location: text(e.location, 160),
+      summary: text(e.summary, 240),
+      description: text(e.description, 12000),
+      image: checkedUrl(e.image),
+      alt: text(e.alt, 240),
+      imageWidth: Number.isInteger(e.imageWidth) && e.imageWidth > 0 && e.imageWidth <= 20000 ? e.imageWidth : null,
+      imageHeight: Number.isInteger(e.imageHeight) && e.imageHeight > 0 && e.imageHeight <= 20000 ? e.imageHeight : null,
+      gallery: urls(e.gallery),
+      slides: urls(e.slides),
+      video: checkedUrl(e.video),
+      cardVideo: checkedUrl(e.cardVideo),
+      highlightVideo: checkedUrl(e.highlightVideo),
+      featured: e.featured === true,
+      color: /^#[a-f0-9]{6}$/i.test(e.color) ? e.color : '',
+      link: checkedUrl(e.link),
+      linkLabel: text(e.linkLabel, 70),
+      published: e.published === true,
     };
+    if (event.published && (!event.date || !event.time || !event.image)) fail(400, 'Preencha data, horário e arte para publicar ' + title + '.');
+    for (const value of mediaReferences(event)) {
+      const name = uploadReference(value);
+      if (name && !fs.statSync(path.join(UPLOAD_DIR, name), { throwIfNoEntry: false })?.isFile()) {
+        fail(409, 'A mídia ' + name + ' não está disponível para ' + title + '.');
+      }
+    }
+    return event;
   });
 }
 
-function loadEvents() {
-  try {
-    return JSON.parse(fs.readFileSync(EVENTS_FILE, 'utf8'));
-  } catch {
-    return [];
-  }
-}
-
-function saveEvents(events) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const tmp = `${EVENTS_FILE}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(events, null, 2));
-  fs.renameSync(tmp, EVENTS_FILE);
+function imageType(name) {
+  const ext = path.extname(name).toLowerCase();
+  return TYPES[Object.hasOwn(FORMATS, ext) ? FORMATS[ext] : ext === '.svg' ? 'svg' : ''];
 }
 
 function listMedia() {
+  return fs.readdirSync(UPLOAD_DIR, { withFileTypes: true })
+    .filter(item => item.isFile() && imageType(item.name))
+    .map(({ name }) => ({ name, url: '/uploads/' + encodeURIComponent(name) }));
+}
+
+async function createMedia(req) {
+  let original;
   try {
-    return fs
-      .readdirSync(UPLOAD_DIR)
-      .filter((n) => IMAGE_TYPES[path.extname(n).toLowerCase()])
-      .map((n) => ({ name: n, url: `/uploads/${encodeURIComponent(n)}`, size: fs.statSync(path.join(UPLOAD_DIR, n)).size }));
+    original = decodeURIComponent(String(req.headers['x-file-name'] || ''));
   } catch {
-    return [];
+    fail(400, 'Nome de arquivo inválido.');
   }
+  const ext = path.extname(original).toLowerCase();
+  if (!Object.hasOwn(FORMATS, ext)) fail(415, 'Envie uma imagem JPG, PNG ou WebP.');
+  const data = await readBody(req, MAX_UPLOAD);
+  let clean;
+  try {
+    const image = sharp(data, { limitInputPixels: 24_000_000, failOn: 'warning' });
+    const metadata = await image.metadata();
+    if (metadata.format !== FORMATS[ext] || metadata.pages > 1) fail(415, 'O conteúdo deve corresponder ao formato de uma imagem estática.');
+    clean = await image.rotate().toFormat(metadata.format).toBuffer();
+  } catch (error) {
+    if (error.status) throw error;
+    fail(415, 'Imagem inválida ou acima do limite de 24 megapixels.');
+  }
+  const base = path.basename(original, path.extname(original)).normalize('NFKD').replace(/[^a-zA-Z0-9_-]+/g, '-').slice(0, 60) || 'imagem';
+  const name = base + '-' + crypto.randomUUID() + ext;
+  const pending = path.join(DATA_DIR, name + '.tmp');
+  try {
+    fs.writeFileSync(pending, clean, { flag: 'wx', mode: 0o600 });
+    fs.renameSync(pending, path.join(UPLOAD_DIR, name));
+  } finally {
+    fs.rmSync(pending, { force: true });
+  }
+  return { name, url: '/uploads/' + encodeURIComponent(name) };
 }
 
-function safeFileName(name) {
-  const ext = path.extname(name).toLowerCase();
-  const base = path.basename(name, path.extname(name)).normalize('NFKD').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'imagem';
-  return { ext, file: `${base}${ext}` };
-}
-
-function tooManyAttempts(ip) {
+function loginAllowed(req, password) {
+  const key = req.socket.remoteAddress || 'unknown';
   const now = Date.now();
-  const entry = attempts.get(ip);
-  if (!entry || entry.reset < now) return false;
-  return entry.count >= 5;
-}
-
-function registerFailure(ip) {
-  const now = Date.now();
-  const entry = attempts.get(ip);
-  if (!entry || entry.reset < now) attempts.set(ip, { count: 1, reset: now + 15 * 60 * 1000 });
-  else entry.count += 1;
+  for (const [ip, entry] of attempts) if (entry.until <= now) attempts.delete(ip);
+  const entry = attempts.get(key);
+  if (entry?.count >= 8 || (!entry && attempts.size >= 2048)) fail(429, 'Muitas tentativas. Aguarde 15 minutos.');
+  const digest = value => crypto.createHash('sha256').update(value).digest();
+  if (!crypto.timingSafeEqual(digest(typeof password === 'string' ? password : ''), digest(process.env.ADMIN_PASSWORD))) {
+    attempts.set(key, { count: (entry?.count || 0) + 1, until: entry?.until || now + ATTEMPT_WINDOW });
+    fail(401, 'Senha incorreta');
+  }
+  attempts.delete(key);
 }
 
 async function handleApi(req, res, pathname) {
   const method = req.method;
   const route = pathname.slice('/admin/api'.length);
-
-  if (!adminPassword()) {
-    return sendJson(res, 503, { error: 'Painel desativado: defina ADMIN_PASSWORD no servidor.' });
-  }
-
-  if (method !== 'GET' && req.headers['x-requested-with'] !== 'verdant-admin') {
-    return sendJson(res, 403, { error: 'Requisição não autorizada' });
-  }
+  const json = (status, data, headers) => sendJson(req, res, status, data, headers);
+  if (!process.env.ADMIN_PASSWORD) fail(503, 'Senha administrativa pendente de configuração na hospedagem.');
+  if (method !== 'GET' && !sameOriginMutation(req)) fail(403, 'Requisição não autorizada');
+  initializeStorage();
 
   if (route === '/login' && method === 'POST') {
-    const ip = req.socket.remoteAddress || 'unknown';
-    if (tooManyAttempts(ip)) return sendJson(res, 429, { error: 'Muitas tentativas. Aguarde 15 minutos.' });
     const body = await readJson(req);
-    if (!safeEqual(body.password || '', adminPassword())) {
-      registerFailure(ip);
-      return sendJson(res, 401, { error: 'Senha incorreta' });
-    }
-    attempts.delete(ip);
-    const secure = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
-    return sendJson(res, 200, { ok: true }, {
-      'Set-Cookie': `${SESSION_COOKIE}=${createSession()}; HttpOnly; SameSite=Strict; Path=/admin; Max-Age=${SESSION_TTL_MS / 1000}${secure}`,
-    });
+    loginAllowed(req, body?.password);
+    const oldSession = sessionPath(req);
+    if (oldSession) fs.rmSync(oldSession, { force: true });
+    return json(200, { ok: true }, { 'Set-Cookie': cookie(req, createSession(), SESSION_TTL / 1000) });
   }
 
+  if (!authenticated(req)) fail(401, 'Não autenticado');
   if (route === '/logout' && method === 'POST') {
-    return sendJson(res, 200, { ok: true }, { 'Set-Cookie': `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/admin; Max-Age=0` });
+    fs.rmSync(sessionPath(req), { force: true });
+    return json(200, { ok: true }, { 'Set-Cookie': cookie(req, '', 0) });
   }
-
-  if (!isAuthenticated(req)) return sendJson(res, 401, { error: 'Não autenticado' });
-
-  if (route === '/me' && method === 'GET') return sendJson(res, 200, { ok: true });
-
+  if (route === '/me' && method === 'GET') return json(200, { ok: true });
   if (route === '/overview' && method === 'GET') {
     const events = loadEvents();
-    return sendJson(res, 200, {
-      events: events.length,
-      published: events.filter((e) => e.published).length,
-      media: listMedia().length,
-      node: process.version,
-      uptimeSeconds: Math.round(process.uptime()),
-    });
+    return json(200, { events: events.length, published: events.filter(e => e.published !== false).length,
+      media: listMedia().length, node: process.version, uptimeSeconds: Math.round(process.uptime()) });
   }
-
-  if (route === '/events' && method === 'GET') return sendJson(res, 200, loadEvents());
+  if (route === '/events' && method === 'GET') {
+    const events = loadEvents();
+    return json(200, events, { ETag: revision(events) });
+  }
   if (route === '/events' && method === 'PUT') {
-    const events = normalizeEvents(await readJson(req));
-    saveEvents(events);
-    return sendJson(res, 200, events);
+    const input = await readJson(req);
+    const events = mutateAgenda(() => {
+      if (req.headers['if-match'] !== revision(loadEvents())) fail(409, 'A agenda mudou em outra aba. Reabra a agenda antes de salvar.');
+      const normalized = normalizeEvents(input);
+      saveEvents(normalized);
+      return normalized;
+    });
+    return json(200, events, { ETag: revision(events) });
   }
-
-  if (route === '/media' && method === 'GET') return sendJson(res, 200, listMedia());
-  if (route === '/media' && method === 'POST') {
-    const original = decodeURIComponent(String(req.headers['x-file-name'] || ''));
-    const { ext, file } = safeFileName(original);
-    if (!IMAGE_TYPES[ext]) return sendJson(res, 400, { error: 'Formato não suportado (jpg, png, webp, svg)' });
-    const data = await readBody(req, MAX_UPLOAD_BYTES);
-    if (!data.length) return sendJson(res, 400, { error: 'Arquivo vazio' });
-    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-    const finalName = fs.existsSync(path.join(UPLOAD_DIR, file)) ? `${path.basename(file, ext)}-${Date.now()}${ext}` : file;
-    fs.writeFileSync(path.join(UPLOAD_DIR, finalName), data);
-    return sendJson(res, 201, { name: finalName, url: `/uploads/${encodeURIComponent(finalName)}` });
-  }
+  if (route === '/media' && method === 'GET') return json(200, listMedia());
+  if (route === '/media' && method === 'POST') return json(201, await createMedia(req));
   if (route.startsWith('/media/') && method === 'DELETE') {
-    const name = path.basename(decodeURIComponent(route.slice('/media/'.length)));
-    if (!IMAGE_TYPES[path.extname(name).toLowerCase()]) return sendJson(res, 400, { error: 'Arquivo inválido' });
-    try {
-      fs.unlinkSync(path.join(UPLOAD_DIR, name));
-    } catch {
-      return sendJson(res, 404, { error: 'Arquivo não encontrado' });
-    }
-    return sendJson(res, 200, { ok: true });
+    const name = route.slice('/media/'.length);
+    if (name !== path.basename(name) || !imageType(name)) fail(400, 'Arquivo inválido');
+    mutateAgenda(() => {
+      if (loadEvents().some(event => mediaReferences(event).some(value => uploadReference(value) === name))) {
+        fail(409, 'Esta mídia está vinculada a um evento. Remova o vínculo na agenda antes de apagar.');
+      }
+      try {
+        fs.unlinkSync(path.join(UPLOAD_DIR, name));
+      } catch (error) {
+        if (error.code === 'ENOENT') fail(404, 'Arquivo não encontrado');
+        throw error;
+      }
+    });
+    return json(200, { ok: true });
   }
-
-  return sendJson(res, 404, { error: 'Rota não encontrada' });
+  return json(404, { error: 'Rota não encontrada' });
 }
 
-// Retorna true quando a requisição foi tratada aqui.
 function handle(req, res, pathname) {
-  if (pathname.startsWith('/admin/api/')) {
-    handleApi(req, res, pathname).catch((error) => {
-      if (!res.headersSent) sendJson(res, error.status || 500, { error: error.status ? error.message : 'Erro interno' });
+  const readable = req.method === 'GET' || req.method === 'HEAD';
+  const run = action => {
+    Promise.resolve().then(action).catch(error => {
+      if (!error.status) console.error('Erro na agenda Verdant:', error.message);
+      if (!res.headersSent) sendJson(req, res, error.status || 500, { error: error.status ? error.message : 'Erro interno da agenda' });
+      else res.destroy();
     });
     return true;
+  };
+  if (pathname.startsWith('/admin/api/')) return run(() => handleApi(req, res, pathname));
+  if (readable && pathname === '/api/events.json') {
+    return run(() => sendJson(req, res, 200, loadEvents().filter(e => e.published !== false), { 'Access-Control-Allow-Origin': '*' }));
   }
-
-  if (pathname === '/api/events.json' && (req.method === 'GET' || req.method === 'HEAD')) {
-    const events = loadEvents().filter((e) => e.published);
-    const body = Buffer.from(JSON.stringify(events), 'utf8');
-    res.writeHead(200, {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Content-Length': body.length,
-      'Cache-Control': 'no-cache',
-      'Access-Control-Allow-Origin': '*',
+  if (readable && pathname.startsWith('/uploads/')) {
+    return run(() => {
+      initializeStorage();
+      const name = pathname.slice('/uploads/'.length);
+      const type = imageType(name);
+      if (!type || name !== path.basename(name)) fail(404, 'Arquivo não encontrado');
+      const file = path.join(UPLOAD_DIR, name);
+      const stat = fs.lstatSync(file, { throwIfNoEntry: false });
+      if (!stat?.isFile()) fail(404, 'Arquivo não encontrado');
+      res.writeHead(200, {
+        'Content-Type': type,
+        'Content-Length': stat.size,
+        'Cache-Control': 'public, max-age=3600',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "sandbox; default-src 'none'; style-src 'unsafe-inline'",
+      });
+      if (req.method === 'HEAD') return res.end();
+      fs.createReadStream(file).on('error', () => res.destroy()).pipe(res);
     });
-    res.end(req.method === 'HEAD' ? undefined : body);
-    return true;
   }
-
-  if (pathname.startsWith('/uploads/') && (req.method === 'GET' || req.method === 'HEAD')) {
-    const name = path.basename(pathname);
-    const type = IMAGE_TYPES[path.extname(name).toLowerCase()];
-    const file = path.join(UPLOAD_DIR, name);
-    if (!type || !fs.existsSync(file)) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Arquivo não encontrado');
-      return true;
-    }
-    const headers = {
-      'Content-Type': type,
-      'Content-Length': fs.statSync(file).size,
-      'Cache-Control': 'public, max-age=3600',
-      'X-Content-Type-Options': 'nosniff',
-      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'",
-    };
-    res.writeHead(200, headers);
-    if (req.method === 'HEAD') res.end();
-    else fs.createReadStream(file).pipe(res);
-    return true;
-  }
-
   return false;
 }
 
-module.exports = { handle };
+module.exports = { handle, isPanelHost };
