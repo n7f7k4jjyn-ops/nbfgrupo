@@ -1167,7 +1167,7 @@ verdantStrip(document.getElementById('galeriaStrip'), { delegate: true });
         if (e.link) { const more=document.createElement('a'); more.className='ev__more'; more.href=e.link; more.target='_blank'; more.rel='noopener'; more.textContent='Informações ↗'; body.append(more); }
         card.append(art,body); return card;
       }));
-      strip.dispatchEvent(new Event('verdant:agenda-updated'));
+      window.verdantStrip?.(document.getElementById('eventosStrip'), { speed: 22, pauseOnHover: false });
     })
     .catch(error => console.warn('Agenda dinâmica:', error.message));
 })();
