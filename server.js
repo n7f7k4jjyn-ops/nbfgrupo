@@ -72,7 +72,8 @@ const server = http.createServer((req, res) => {
   const OLD_PAGES = { '/politica-de-privacidade.html': '/privacidade.html', '/programacao': '/#eventos', '/programacao/index.html': '/#eventos', '/eventos': '/#eventos', '/modofunk': '/#eventos', '/frenetika': '/#eventos', '/gostoso': '/#eventos', '/ressaka': '/#eventos' };
   const oldTarget = OLD_PAGES[pathname.replace(/\/+$/, '')];
   if (oldTarget) {
-    res.writeHead(301, { Location: oldTarget, 'Cache-Control': 'no-cache' });
+    const destination = oldTarget === '/#eventos' && admin.isPanelHost(req) ? '/index.html#eventos' : oldTarget;
+    res.writeHead(301, { Location: destination, 'Cache-Control': 'no-cache' });
     return res.end();
   }
   if (pathname === '/listas' || pathname === '/listas/') pathname = '/listas.html';
