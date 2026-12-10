@@ -97,22 +97,6 @@ const views = {
     root.append(el('h2', {}, 'Visão geral'),
       el('div', { class: 'grid' }, stat('Eventos', o.events), stat('Publicados', o.published), stat('Imagens', o.media)),
       el('p', { class: 'mut' }, `Servidor ${o.node} · ativo há ${Math.round(o.uptimeSeconds / 60)} min`));
-    const backupStatus = el('p', { class: 'msg', role: 'status' });
-    const backup = el('button', { class: 'btn', type: 'button', disabled: !o.driveBackup }, 'Fazer backup no Google Drive');
-    if (!o.driveBackup) backupStatus.textContent = 'Google Drive pendente de configuração.';
-    backup.addEventListener('click', async () => {
-      backup.disabled = true;
-      backupStatus.textContent = 'Enviando agenda e artes…';
-      try {
-        const result = await api('/backup', { method: 'POST' });
-        backupStatus.replaceChildren(el('a', { href: result.url, target: '_blank', rel: 'noopener' }, 'Abrir backup no Google Drive'));
-      } catch (error) {
-        backupStatus.textContent = error.message;
-      } finally {
-        backup.disabled = false;
-      }
-    });
-    root.append(backup, backupStatus);
   },
 
   async events(root) {
