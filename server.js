@@ -4,6 +4,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { preparePixelHtml } = require('./lib/meta-pixel.cjs');
+const admin = require('./admin');
 
 const PUBLIC_ROOT = path.resolve(__dirname, 'public');
 const PORT = Number.parseInt(process.env.PORT || '3000', 10);
@@ -46,11 +47,6 @@ function sendText(res, status, message, headOnly = false) {
 const server = http.createServer((req, res) => {
   const method = req.method || 'GET';
   const headOnly = method === 'HEAD';
-  if (method !== 'GET' && !headOnly) {
-    res.setHeader('Allow', 'GET, HEAD');
-    return sendText(res, 405, 'Método não permitido', headOnly);
-  }
-
   let pathname;
   let requestUrl;
   try {
@@ -60,10 +56,24 @@ const server = http.createServer((req, res) => {
     return sendText(res, 400, 'Requisição inválida', headOnly);
   }
 
+  if (admin.handle(req, res, pathname)) return;
+
+  if (method !== 'GET' && !headOnly) {
+    res.setHeader('Allow', 'GET, HEAD');
+    return sendText(res, 405, 'Método não permitido', headOnly);
+  }
+
+  if (pathname === '/' && admin.isPanelHost(req) && !requestUrl.search) pathname = '/admin';
+  if (pathname === '/admin') {
+    res.writeHead(302, { Location: '/admin/' });
+    return res.end();
+  }
+
   const OLD_PAGES = { '/politica-de-privacidade.html': '/privacidade.html', '/programacao': '/#eventos', '/programacao/index.html': '/#eventos', '/eventos': '/#eventos', '/modofunk': '/#eventos', '/frenetika': '/#eventos', '/gostoso': '/#eventos', '/ressaka': '/#eventos' };
   const oldTarget = OLD_PAGES[pathname.replace(/\/+$/, '')];
   if (oldTarget) {
-    res.writeHead(301, { Location: oldTarget, 'Cache-Control': 'no-cache' });
+    const destination = oldTarget === '/#eventos' && admin.isPanelHost(req) ? '/index.html#eventos' : oldTarget;
+    res.writeHead(301, { Location: destination, 'Cache-Control': 'no-cache' });
     return res.end();
   }
   if (pathname === '/listas' || pathname === '/listas/') pathname = '/listas.html';
@@ -105,7 +115,7 @@ const server = http.createServer((req, res) => {
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'X-Frame-Options': 'SAMEORIGIN',
     };
-    if (isPrivatePreview) headers['X-Robots-Tag'] = 'noindex, nofollow';
+    if (isPrivatePreview || pathname.startsWith('/admin/')) headers['X-Robots-Tag'] = 'noindex, nofollow';
     headers['Accept-Ranges'] = 'bytes';
     const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     let start = 0;
@@ -139,8 +149,9 @@ const server = http.createServer((req, res) => {
   });
 });
 
-if (require.main === module) {
-  preparePixelHtml(PUBLIC_ROOT);
+const startedByLiteSpeed = path.basename(module.parent?.filename || '') === 'lsnode.js';
+if (require.main === module || startedByLiteSpeed) {
+  if (!startedByLiteSpeed) preparePixelHtml(PUBLIC_ROOT);
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`Verdant pronta na porta ${PORT}`);
   });
