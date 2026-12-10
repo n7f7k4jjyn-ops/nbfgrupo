@@ -5,8 +5,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
 const seed = require('./lib/verdant-agenda-seed.json');
+const { storeBackup, backupConfigured } = require('./lib/drive-backup');
 
-const HOST = 'scpadmin.verdantcwb.com';
+const LEGACY_ORIGIN = new URL('https://scpadmin.verdantcwb.com');
+const PANEL_ORIGIN = process.env.ADMIN_ORIGIN ? new URL(process.env.ADMIN_ORIGIN) : null;
+if (PANEL_ORIGIN && (!['http:', 'https:'].includes(PANEL_ORIGIN.protocol)
+    || PANEL_ORIGIN.href !== PANEL_ORIGIN.origin + '/')) {
+  throw new Error('ADMIN_ORIGIN deve conter apenas o protocolo e o domínio do painel.');
+}
 const HOSTINGER_ROOT = __dirname.match(/^(.*\/domains\/verdantcwb\.com\/scpadmin)\/hbuilds\//)?.[1];
 const DATA_DIR = path.resolve(process.env.DATA_DIR || (HOSTINGER_ROOT ? path.join(HOSTINGER_ROOT, 'agenda-data') : path.join(__dirname, 'data')));
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
@@ -33,7 +39,8 @@ function initializeStorage() {
     const previous = [path.join(__dirname, 'data')];
     if (HOSTINGER_ROOT) {
       const versions = path.join(HOSTINGER_ROOT, 'hbuilds', 'versions');
-      previous.push(...fs.readdirSync(versions).sort().reverse().map(name => path.join(versions, name, 'nodejs', 'data')));
+      const builds = fs.existsSync(versions) ? fs.readdirSync(versions) : [];
+      previous.push(...builds.sort().reverse().map(name => path.join(versions, name, 'nodejs', 'data')));
     }
     for (const source of previous) {
       if (source === DATA_DIR) continue;
@@ -105,10 +112,13 @@ function revision(events) {
 }
 
 function isPanelHost(req) {
-  return Boolean(HOSTINGER_ROOT || req.headers.host?.toLowerCase() === HOST);
+  const host = req.headers.host?.toLowerCase();
+  if (PANEL_ORIGIN) return host === PANEL_ORIGIN.host;
+  return Boolean(HOSTINGER_ROOT || host === LEGACY_ORIGIN.host);
 }
 
 function useSecureCookie(req) {
+  if (PANEL_ORIGIN) return PANEL_ORIGIN.protocol === 'https:';
   return Boolean(HOSTINGER_ROOT || process.env.NODE_ENV === 'production' || isPanelHost(req) || req.socket.encrypted);
 }
 
@@ -153,7 +163,9 @@ function sameOriginMutation(req) {
   if (req.headers['x-requested-with'] !== 'verdant-admin') return false;
   if (['cross-site', 'same-site'].includes(req.headers['sec-fetch-site'])) return false;
   const origin = req.headers.origin;
-  const expected = (useSecureCookie(req) ? 'https://' : 'http://') + (HOSTINGER_ROOT ? HOST : req.headers.host);
+  const expected = PANEL_ORIGIN?.origin || (HOSTINGER_ROOT
+    ? LEGACY_ORIGIN.origin
+    : (useSecureCookie(req) ? 'https://' : 'http://') + req.headers.host);
   return !origin || origin === expected;
 }
 
@@ -200,18 +212,22 @@ function text(value, max) {
 function checkedUrl(value) {
   const url = text(value, 1000);
   if (!url) return '';
-  if (/[\\|\u0000-\u0020\u007f]/.test(url) || !/^(?:\/(?!\/)|https?:\/\/)/i.test(url) || !URL.canParse(url, 'https://' + HOST)) {
+  if (/[\\|\u0000-\u0020\u007f]/.test(url) || !/^(?:\/(?!\/)|https?:\/\/)/i.test(url) || !URL.canParse(url, LEGACY_ORIGIN)) {
     fail(400, 'Use um endereço válido começando com /, https:// ou http://.');
   }
-  const parsed = new URL(url, 'https://' + HOST);
+  const parsed = new URL(url, LEGACY_ORIGIN);
   if (parsed.username || parsed.password) fail(400, 'Endereço de mídia ou link inválido.');
+  if (PANEL_ORIGIN && parsed.origin === PANEL_ORIGIN.origin && uploadReference(url)) {
+    return parsed.pathname + parsed.search + parsed.hash;
+  }
   return url;
 }
 
 function uploadReference(value) {
-  if (!value || !URL.canParse(value, 'https://' + HOST)) return '';
-  const url = new URL(value, 'https://' + HOST);
-  if (url.hostname !== HOST || !url.pathname.startsWith('/uploads/')) return '';
+  if (!value || !URL.canParse(value, LEGACY_ORIGIN)) return '';
+  const url = new URL(value, LEGACY_ORIGIN);
+  if (url.origin !== LEGACY_ORIGIN.origin && url.origin !== PANEL_ORIGIN?.origin) return '';
+  if (!url.pathname.startsWith('/uploads/')) return '';
   try {
     const name = decodeURIComponent(url.pathname.slice('/uploads/'.length));
     return name === path.basename(name) ? name : '';
@@ -359,7 +375,13 @@ async function handleApi(req, res, pathname) {
   if (route === '/overview' && method === 'GET') {
     const events = loadEvents();
     return json(200, { events: events.length, published: events.filter(e => e.published !== false).length,
-      media: listMedia().length, node: process.version, uptimeSeconds: Math.round(process.uptime()) });
+      media: listMedia().length, node: process.version, uptimeSeconds: Math.round(process.uptime()),
+      driveBackup: backupConfigured() });
+  }
+  if (route === '/backup' && method === 'POST') {
+    if (!backupConfigured()) fail(503, 'Configure a conexão com o Google Drive na hospedagem.');
+    const snapshot = mutateAgenda(() => ({ events: loadEvents(), media: listMedia().map(item => item.name) }));
+    return json(201, await storeBackup({ ...snapshot, uploadDirectory: UPLOAD_DIR }));
   }
   if (route === '/events' && method === 'GET') {
     const events = loadEvents();
